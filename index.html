@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does a tightrope walker carry a pole? · Rotation: Moment of Inertia · Live Book</title>
+<meta name="claude:search" content="An interactive one-page-at-a-time JEE physics chapter on moment of inertia: rigid body, axis, v = ωr, rotational kinetic energy, I = Σmr², radius of gyration, parallel and perpendicular axis theorems and standard results, with draggable beads, a live parallel-axis plot, flashcards, cloze, matching, worked examples and real JEE Main questions. Styled as a bento grid of rounded sage, lilac, butter, pink and charcoal tiles inside a white frame on a dark grainy surround.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#141414;--frame:#fbfaf7;--sage:#4c8b6b;--sageT:#f4f19a;--lilac:#e8e2fb;--violet:#a99bf6;--butter:#f7f39c;--pink:#f8d8ec;--char:#232323;--grey:#ecebe6;--orange:#f47b16;--ink:#161616;--mut:#5d5b57;--r1:#6b4fe0;--r2:#e0631f;--g:#2f7a56}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;min-height:100vh;font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);background:radial-gradient(1200px 500px at 20% -10%,#5a3a1c 0%,transparent 60%),radial-gradient(900px 600px at 100% 110%,#3a3a3a,transparent 60%),var(--bg);display:flex;align-items:center;justify-content:center;padding:14px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.app{position:relative;width:min(1400px,100%);height:calc(100vh - 28px);background:var(--frame);border-radius:30px;box-shadow:0 0 0 7px #d9d7d2,0 30px 80px rgba(0,0,0,.55);display:flex;flex-direction:column;padding:14px 18px 12px;gap:10px;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;height:48px;flex:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1rem;letter-spacing:-.01em}
+.dot{width:30px;height:30px;border-radius:10px;background:var(--sage);display:grid;place-items:center;color:var(--sageT);font-weight:700;font-size:.85rem}
+.sp{flex:1}
+.pill{height:44px;min-width:44px;border-radius:14px;border:0;background:var(--grey);font:inherit;font-weight:500;font-size:.9rem;padding:0 14px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pill:hover{background:#e2e0da}
+.streak{background:var(--butter);cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--r1);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:12px;font-size:.82rem;color:var(--mut);flex:none}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--grey);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+main{flex:1;min-height:0;position:relative}
+.page{display:none;position:absolute;inset:0;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(6,1fr);gap:12px}
+.page.on{display:grid}
+.tile{border-radius:24px;padding:20px 22px;overflow:hidden;position:relative;min-height:0;display:flex;flex-direction:column;animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.sage{background:var(--sage);color:var(--sageT)}.lilac{background:var(--lilac)}.violet{background:var(--violet)}.butter{background:var(--butter)}.pink{background:var(--pink)}.char{background:var(--char);color:#f2f0ea}.grey{background:var(--grey)}.orange{background:var(--orange);color:#fff}.white{background:#fff;box-shadow:inset 0 0 0 1px #ebe9e3}
+.photo{padding:0}.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.credit{position:absolute;left:14px;bottom:12px;font-size:.7rem;background:rgba(0,0,0,.55);color:#fff;padding:5px 9px;border-radius:9px}
+.lab{font-size:.82rem;opacity:.75;font-weight:500;margin-bottom:8px}
+.big{font-size:clamp(2.2rem,4.6vw,4.2rem);font-weight:600;letter-spacing:-.04em;line-height:.95}
+.mid{font-size:clamp(1.3rem,2.1vw,1.9rem);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+h1{font-size:clamp(1.8rem,3vw,2.8rem);letter-spacing:-.035em;line-height:1.02;margin:0 0 12px;font-weight:600}
+h2{font-size:clamp(1.25rem,2vw,1.8rem);letter-spacing:-.025em;line-height:1.15;margin:0 0 10px;font-weight:600}
+p{margin:0 0 10px;font-size:1.05rem;line-height:1.42}
+.sm{font-size:.92rem}
+.end{margin-top:auto}
+.btn{min-height:44px;border-radius:14px;border:0;font:inherit;font-weight:600;font-size:.95rem;padding:0 18px;cursor:pointer;background:var(--ink);color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.98)}
+.btn.lt{background:#fff;color:var(--ink)}.btn.y{background:var(--butter);color:var(--ink)}.btn.o{background:var(--orange)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.opts{display:grid;grid-template-columns:1fr;gap:7px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{min-height:44px;border-radius:14px;border:1.5px solid rgba(0,0,0,.12);background:rgba(255,255,255,.8);font:inherit;font-size:.98rem;font-weight:500;padding:6px 14px;text-align:left;cursor:pointer;color:var(--ink);transition:background .2s,border-color .2s}
+.opt:hover{background:#fff}
+.opt.ok{background:var(--sage);color:var(--sageT);border-color:var(--sage)}
+.opt.no{background:#f3c9c0;border-color:#e08a7a;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fb{font-size:.95rem;line-height:1.35;margin-top:8px;min-height:1.3em}
+.fb:not(:empty){animation:rise .35s both}
+svg.dg{width:100%;height:100%;display:block}
+.dgt{padding:10px}
+.dgt .tag{position:absolute;left:18px;top:14px;font-size:.8rem;font-weight:500;color:var(--mut)}
+.hidden{display:none!important}
+nav.foot{display:flex;align-items:center;gap:10px;flex:none;height:48px}
+.nav{min-width:120px}
+#next[aria-disabled=true]{background:#cfccc4;color:#55524c;cursor:not-allowed}
+#gatehint{font-size:.82rem;color:var(--mut)}
+#gatehint.bump{animation:shake .35s;color:var(--r2)}
+.pageno{font-variant-numeric:tabular-nums;font-size:.9rem;font-weight:600}
+.dots{display:flex;gap:4px;flex-wrap:wrap}.dots i{width:7px;height:7px;border-radius:50%;background:#d8d5cd}.dots i.a{background:var(--ink);width:18px;border-radius:5px}.dots i.d{background:#9c988f}
+.chipsrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chip{background:var(--grey);border-radius:10px;padding:6px 10px;font-size:.85rem;font-weight:500}
+.chip b{font-weight:700}
+.def{font-size:1.15rem;line-height:1.45;border-left:4px solid var(--orange);padding-left:12px;margin:0 0 10px}
+.eqbig{font-size:clamp(1.6rem,2.8vw,2.6rem);font-weight:600;letter-spacing:-.03em}
+.gl{text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-underline-offset:3px;cursor:help}
+#pop{position:fixed;z-index:50;max-width:300px;background:var(--char);color:#f2f0ea;border-radius:14px;padding:10px 12px;font-size:.85rem;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.3);pointer-events:none}
+#pop b{color:var(--butter)}
+#gloss{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:40;box-shadow:-20px 0 60px rgba(0,0,0,.35);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:20px;gap:10px;border-radius:24px 0 0 24px}
+#gloss.open{transform:none}
+#gloss input{min-height:44px;border-radius:14px;border:1.5px solid rgba(0,0,0,.15);font:inherit;padding:0 14px}
+#glist{overflow:auto;flex:1}
+#glist div{padding:10px 0;border-bottom:1px solid #eee;font-size:.92rem;line-height:1.4}
+#glist b{display:block;font-size:1rem}
+.num{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.num input{width:120px;min-height:46px;border-radius:14px;border:1.5px solid rgba(0,0,0,.15);font:inherit;font-size:1.2rem;font-weight:600;padding:0 12px;background:#fff}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;font-size:.78rem;font-weight:600;padding:6px 11px;border-radius:999px;align-self:flex-start}
+.badge.y{background:var(--butter);color:var(--ink)}.badge.o{background:var(--orange)}
+input[type=range]{width:100%;accent-color:var(--r1);height:44px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.brow{display:grid;grid-template-columns:70px 1fr 90px;align-items:center;gap:8px;font-size:.9rem;font-weight:600}
+.btrack{height:22px;border-radius:8px;background:rgba(0,0,0,.08);overflow:hidden}
+.btrack i{display:block;height:100%;border-radius:8px;transition:width .15s}
+.bead{cursor:grab;touch-action:none}.bead:focus{outline:none}.bead:focus circle{stroke:var(--r1);stroke-width:4}
+.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:100%}
+.shape{background:#fff;border-radius:18px;border:0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px;min-height:0;color:var(--ink)}
+.shape svg{width:100%;flex:1;min-height:0}
+.shape .nm{font-size:.82rem;font-weight:600}
+.shape .fm{font-size:1.05rem;font-weight:700;color:var(--r1);min-height:1.3em}
+.shape .fm.q{color:#aaa}
+.card{perspective:1200px;flex:1;min-height:0;cursor:pointer}
+.ci{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.flip .ci{transform:rotateY(180deg)}
+.cf,.cb{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+.cf{background:var(--butter)}.cb{background:#fff;transform:rotateY(180deg);box-shadow:inset 0 0 0 1px #e5e2da}
+.cf .big{font-size:clamp(2rem,3.6vw,3.2rem)}
+.cb p{font-size:1.1rem}
+.cz{font-size:1.08rem;line-height:1.9;margin:0 0 6px}
+.cz select{font:inherit;font-weight:600;min-height:40px;border-radius:10px;border:1.5px solid rgba(0,0,0,.2);padding:0 8px;background:#fff}
+.cz select.ok{background:var(--sage);color:var(--sageT)}.cz select.no{background:#f3c9c0;animation:shake .35s}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mi{min-height:46px;border-radius:14px;border:1.5px solid rgba(0,0,0,.12);background:#fff;font:inherit;font-size:.92rem;text-align:left;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.mi.sel{border-color:var(--r1);background:var(--lilac)}
+.mi.done{background:var(--sage);color:var(--sageT);cursor:default}
+.mi.no{background:#f3c9c0;animation:shake .35s}
+.steps{font-size:1.02rem;line-height:1.6}
+.steps .ln{padding:5px 0;border-bottom:1px dashed #ddd}
+.notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 22px;font-size:1rem;line-height:1.35;overflow:auto}
+.notes h3{margin:8px 0 3px;font-size:1.05rem}
+.notes p{font-size:.98rem;margin:0 0 6px}
+table.std{border-collapse:collapse;font-size:.95rem;width:100%}table.std td{padding:2px 4px;border-bottom:1px solid #eee}
+body.focus header,body.focus .prog{display:none}
+#unfocus{display:none;position:fixed;top:8px;right:10px;z-index:50}body.focus #unfocus{display:inline-flex}
+.tpick{display:flex;flex-wrap:wrap;gap:6px}
+.tp{min-height:36px;border-radius:12px;border:0;background:rgba(255,255,255,.75);font:inherit;font-size:.84rem;font-weight:600;padding:4px 10px;cursor:pointer;color:var(--ink)}
+.tp.on{background:var(--ink);color:#fff}
+#tutSvg .nw{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+#tutSvg .topt{cursor:pointer}#tutSvg .topt:hover rect{stroke:var(--r1)}
+.pst{cursor:pointer}.pst:hover circle{stroke:var(--r1)}
+#patRod .axg{cursor:grab;touch-action:none}
+@media (max-width:820px){
+  body{padding:0;display:block}.app{height:auto;min-height:100vh;border-radius:0;box-shadow:none}
+  header{flex-wrap:wrap;height:auto}
+  main{flex:none}
+  .page{position:static;display:none;grid-template-columns:1fr;grid-template-rows:none}
+  .page.on{display:flex;flex-direction:column;gap:10px}
+  .tile{grid-area:auto!important;min-height:120px}
+  .tile.dgt,.tile.photo{height:300px;flex:none}
+  .shapes{grid-template-columns:1fr 1fr}.shape{height:170px}
+  .card{min-height:260px}.ci{height:260px}
+  .notes{grid-template-columns:1fr}
+  header .brand span.t2{display:none}
+  .opts.two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff;padding:0;display:block}body::before{display:none}
+  .app{box-shadow:none;height:auto;padding:0;border-radius:0;background:#fff}
+  header,.prog,nav.foot,#gloss,#pop,.page{display:none!important}
+  .page.on{display:block!important;position:static}
+  .page.on .tile{display:none}.page.on .tile.printme{display:block;background:#fff;color:#000;padding:0;animation:none}
+  .notes{display:grid;overflow:visible;font-size:9.5pt;color:#000}
+  .notes p,.notes td{font-size:9.5pt!important}.notes h3{font-size:10.5pt!important}
+  .noprint{display:none!important}
+  @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="dot">I</div><span>Moment of Inertia</span><span class="t2" style="color:var(--mut);font-weight:500">· Rotation</span></div>
+  <div class="sp"></div>
+  <span class="pill streak" title="Days in a row">🔥 <b id="streakN">1</b>&nbsp;day streak</span>
+  <button class="pill" id="glossBtn" aria-expanded="false">Glossary</button>
+  <button class="pill" id="aMinus" aria-label="Smaller text">A−</button>
+  <button class="pill" id="aPlus" aria-label="Larger text">A+</button>
+  <button class="pill" id="focusBtn" aria-pressed="false" title="Hide the top bar for fewer distractions">Hide top bar</button>
+</header>
+<div class="prog"><span class="pageno" id="pno">1 / 23</span><div class="bar"><i id="barI"></i></div><span id="minLeft">15 min left</span></div>
+<button class="pill" id="unfocus">Show top bar</button>
+<main id="main"></main>
+<nav class="foot">
+  <button class="btn lt nav" id="back" style="box-shadow:inset 0 0 0 1.5px #dedbd4">Back</button>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="sp"></div>
+  <span id="gatehint"></span>
+  <button class="btn nav" id="next">Next</button>
+</nav>
+</div>
+<aside id="gloss" aria-label="Glossary" aria-hidden="true">
+  <div style="display:flex;align-items:center"><h2 style="margin:0">Glossary</h2><div class="sp"></div><button class="pill" id="glossX" aria-label="Close glossary">✕</button></div>
+  <input id="gq" placeholder="Search terms…" aria-label="Search glossary" autocomplete="off">
+  <div id="glist"></div>
+</aside>
+<div id="pop" class="hidden" role="tooltip"></div>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const PFX='lb-rotation-';
+const S={get(k,d){try{const v=localStorage.getItem(PFX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))};
+const today=ymd(new Date());
+const fmtDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{day:'numeric',month:'short'})};
+
+// ---------- glossary ----------
+const G={
+ rigid:['Rigid body','A body in which the distance between every pair of its particles stays fixed, whatever forces act on it.'],
+ axis:['Axis of rotation','The fixed line about which a rigid body rotates; every particle moves in a circle centred on it, in a plane perpendicular to it.'],
+ omega:['Angular velocity (ω)','Rate of change of angular position, ω = dθ/dt, in rad/s. Every particle of a rotating rigid body has the same ω.'],
+ vwr:['v = ωr','Speed of a particle at perpendicular distance r from the axis. Farther out means faster.'],
+ ke:['Rotational kinetic energy','K = ½Iω², the total kinetic energy of a rigid body rotating about a fixed axis.'],
+ moi:['Moment of inertia (I)','I = Σmᵢrᵢ², rᵢ being the perpendicular distance of particle i from the axis. Measures rotational inertia. Scalar, kg·m².'],
+ k:['Radius of gyration (k)','The distance from the axis at which the whole mass, placed as a point (or thin ring), would give the same I: I = Mk².'],
+ pat:['Parallel axis theorem','I = I_cm + Md²: I about any axis equals I about the parallel axis through the centre of mass plus Md², d being the distance between the axes.'],
+ perp:['Perpendicular axis theorem','For a planar body, I_z = I_x + I_y, where x and y lie in the plane, z is perpendicular to it, and all three meet at one point.'],
+ cm:['Centre of mass','The point that moves as if the whole mass of the body were concentrated there.'],
+ planar:['Planar (laminar) body','A flat body of negligible thickness, all its mass in one plane: a disc, ring, plate or sheet.']
+};
+const gl=(k,t)=>`<span class="gl" tabindex="0" data-g="${k}">${t||G[k][0]}</span>`;
+
+// ---------- SVG helpers (strings) ----------
+const ax=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e0631f" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+const T=(x,y,s,c,sz,a)=>`<text x="${x}" y="${y}" fill="${c||'#3a3833'}" font-size="${sz||15}" font-weight="600" text-anchor="${a||'middle'}" font-family="Inter Tight,sans-serif">${s}</text>`;
+const arw=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),h=10;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3"/><path d="M${x2} ${y2}L${(x2-h*Math.cos(a-0.45)).toFixed(1)} ${(y2-h*Math.sin(a-0.45)).toFixed(1)}L${(x2-h*Math.cos(a+0.45)).toFixed(1)} ${(y2-h*Math.sin(a+0.45)).toFixed(1)}z" fill="${c}"/>`};
+const svg=(w,h,inner,id)=>`<svg class="dg" ${id?`id="${id}"`:''} viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+
+// rigid body: same triangle of particles, rotated by 35°, distances unchanged
+const dRigid=(()=>{const P=[[0,-60],[70,40],[-70,40]];const rot=(p,a,cx,cy)=>[cx+p[0]*Math.cos(a)-p[1]*Math.sin(a),cy+p[0]*Math.sin(a)+p[1]*Math.cos(a)];
+ let s='';[[0,110,150,'#9b978d'],[35*Math.PI/180,290,150,'#1d1d1d']].forEach(([a,cx,cy,c])=>{const q=P.map(p=>rot(p,a,cx,cy));s+=`<polygon points="${q.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5"/>`;q.forEach(p=>s+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="9" fill="${c==='#1d1d1d'?'#6b4fe0':'#c9c4ef'}"/>`)});
+ const d=Math.hypot(70,100).toFixed(0);
+ return svg(400,300,s+T(110,265,'before','#9b978d')+T(290,265,'after rotating','#1d1d1d')+T(200,40,'every gap between particles stays the same','#6b4fe0',14)+`<path d="M165 150 Q200 120 235 150" fill="none" stroke="#e0631f" stroke-width="2.5"/>`)})();
+// axis + v = ωr : arrows proportional to r
+const dAxis=(()=>{const cx=150,cy=160,R=120;let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" stroke="#1d1d1d" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="6" fill="#e0631f"/>`+T(cx-14,cy+24,'axis ⊙','#e0631f',13,'end');
+ [1,2,3].forEach(n=>{const x=cx+n*36;s+=`<circle cx="${x}" cy="${cy}" r="6" fill="#6b4fe0"/>`+arw(x,cy,x,cy-n*30,'#6b4fe0')+T(x,cy+22,n===1?'r':n+'r','#3a3833',13)+T(x+4,cy-n*30-8,n===1?'v':n+'v','#6b4fe0',13)});
+ s+=`<line x1="${cx}" y1="${cy}" x2="${cx+108}" y2="${cy}" stroke="#9b978d" stroke-width="1.5"/>`;
+ return svg(400,300,s+`<path d="M${cx+R+16} ${cy+40} A ${R+16} ${R+16} 0 0 0 ${cx+R+16} ${cy-40}" fill="none" stroke="#e0631f" stroke-width="3"/>`+T(cx+R+36,cy-50,'ω','#e0631f',22)+T(330,270,'same ω, speed ∝ r','#3a3833',14))})();
+// KE: dumbbell
+const dKE=svg(400,300,`<circle cx="200" cy="150" r="6" fill="#e0631f"/><line x1="80" y1="150" x2="350" y2="150" stroke="#1d1d1d" stroke-width="4"/><circle cx="80" cy="150" r="16" fill="#6b4fe0"/><circle cx="350" cy="150" r="22" fill="#2f7a56"/>`+arw(80,150,80,200,'#6b4fe0')+arw(350,150,350,75,'#2f7a56')+T(80,122,'m₁','#6b4fe0')+T(318,128,'m₂','#2f7a56')+T(140,175,'r₁',null,14)+T(275,175,'r₂',null,14)+T(56,215,'v₁=ωr₁','#6b4fe0',13,'start')+T(362,80,'v₂=ωr₂','#2f7a56',13,'start')+T(200,260,'K = ½m₁v₁² + ½m₂v₂² = ½(Σmr²)ω²','#1d1d1d',15)+T(200,128,'axis','#e0631f',12));
+// MoI: ring vs disc same M,R
+const dMoI=(()=>{let s=`<circle cx="105" cy="140" r="80" fill="none" stroke="#6b4fe0" stroke-width="12"/><circle cx="105" cy="140" r="5" fill="#e0631f"/>`;
+ s+=`<defs><radialGradient id="dg"><stop offset="0" stop-color="#6b4fe0" stop-opacity=".55"/><stop offset="1" stop-color="#6b4fe0" stop-opacity=".55"/></radialGradient></defs><circle cx="295" cy="140" r="80" fill="url(#dg)"/><circle cx="295" cy="140" r="5" fill="#e0631f"/>`;
+ return svg(400,300,s+T(105,250,'ring: I = MR²','#1d1d1d')+T(295,250,'disc: I = ½MR²','#1d1d1d')+T(200,285,'same M, same R, axis ⊥ through centre','#5d5b57',13))})();
+// radius of gyration: disc R and ring at k = R/√2
+const dK=(()=>{const R=110,k=R/Math.SQRT2;return svg(400,300,`<circle cx="200" cy="150" r="${R}" fill="#6b4fe0" fill-opacity=".18" stroke="#6b4fe0" stroke-width="2"/><circle cx="200" cy="150" r="${k.toFixed(1)}" fill="none" stroke="#e0631f" stroke-width="5" stroke-dasharray="10 6"/><circle cx="200" cy="150" r="5" fill="#1d1d1d"/><line x1="200" y1="150" x2="${200+R}" y2="150" stroke="#6b4fe0" stroke-width="2"/><line x1="200" y1="150" x2="${(200-k*Math.SQRT1_2).toFixed(1)}" y2="${(150+k*Math.SQRT1_2).toFixed(1)}" stroke="#e0631f" stroke-width="2.5"/>`+T(260,142,'R','#6b4fe0')+T(160,205,'k = R/√2','#e0631f',14)+T(200,290,'disc ≡ all its mass on a ring of radius k','#3a3833',14))})();
+// parallel axis
+const dPAT=svg(400,300,`<ellipse cx="170" cy="160" rx="110" ry="70" fill="#6b4fe0" fill-opacity=".2" stroke="#6b4fe0" stroke-width="2.5"/><circle cx="170" cy="160" r="6" fill="#1d1d1d"/>`+ax(170,30,170,280)+`<line x1="330" y1="30" x2="330" y2="280" stroke="#2f7a56" stroke-width="2.5" stroke-dasharray="7 5"/>`+arw(175,250,325,250,'#1d1d1d')+arw(325,250,175,250,'#1d1d1d')+T(250,240,'d')+T(170,22,'axis through CM: I_cm','#e0631f',13)+T(330,22,'parallel axis: I','#2f7a56',13)+T(152,180,'CM',null,12));
+// perpendicular axis: lamina in xy plane, oblique view
+const dPerp=(()=>{const O=[200,190];const X=[O[0]+150,O[1]+45],Y=[O[0]-120,O[1]+45],Z=[O[0],O[1]-160];
+ return svg(400,300,`<polygon points="${[[1,1],[1,-1],[-1,-1],[-1,1]].map(([a,b])=>[O[0]+.55*(a*150+b*-120),O[1]+.55*(a*45+b*45)].map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="#6b4fe0" fill-opacity=".22" stroke="#6b4fe0" stroke-width="2"/>`+arw(O[0],O[1],X[0],X[1],'#1d1d1d')+arw(O[0],O[1],Y[0],Y[1],'#1d1d1d')+arw(O[0],O[1],Z[0],Z[1],'#e0631f')+T(X[0]+12,X[1]+4,'x')+T(Y[0]-12,Y[1]+4,'y')+T(Z[0]+14,Z[1]+6,'z','#e0631f')+T(200,290,'x, y in the plane; z ⊥ plane','#3a3833',14))})();
+
+// ---------- shape drawings (standard results) ----------
+const SH=[
+ ['Ring · centre, ⊥ plane','MR²',`<ellipse cx="60" cy="55" rx="42" ry="16" fill="none" stroke="#6b4fe0" stroke-width="6"/>`+ax(60,8,60,100)],
+ ['Disc · centre, ⊥ plane','½MR²',`<ellipse cx="60" cy="55" rx="42" ry="16" fill="#6b4fe0" fill-opacity=".45" stroke="#6b4fe0" stroke-width="2"/>`+ax(60,8,60,100)],
+ ['Rod · centre, ⊥ rod','ML²/12',`<line x1="14" y1="55" x2="106" y2="55" stroke="#6b4fe0" stroke-width="8" stroke-linecap="round"/>`+ax(60,8,60,100)],
+ ['Rod · end, ⊥ rod','ML²/3',`<line x1="14" y1="55" x2="106" y2="55" stroke="#6b4fe0" stroke-width="8" stroke-linecap="round"/>`+ax(14,8,14,100)],
+ ['Solid sphere · diameter','⅖MR²',`<circle cx="60" cy="55" r="38" fill="#6b4fe0" fill-opacity=".45" stroke="#6b4fe0" stroke-width="2"/>`+ax(60,6,60,104)],
+ ['Hollow sphere · diameter','⅔MR²',`<circle cx="60" cy="55" r="38" fill="none" stroke="#6b4fe0" stroke-width="5"/><ellipse cx="60" cy="55" rx="38" ry="11" fill="none" stroke="#6b4fe0" stroke-width="1.5" stroke-dasharray="4 4"/>`+ax(60,6,60,104)],
+ ['Solid cylinder · own axis','½MR²',`<path d="M30 30 L30 82 A30 10 0 0 0 90 82 L90 30" fill="#6b4fe0" fill-opacity=".45" stroke="#6b4fe0" stroke-width="2"/><ellipse cx="60" cy="30" rx="30" ry="10" fill="#c9c4ef" stroke="#6b4fe0" stroke-width="2"/>`+ax(60,4,60,106)],
+ ['Ring · diameter','½MR²',`<ellipse cx="60" cy="55" rx="16" ry="42" fill="none" stroke="#6b4fe0" stroke-width="6"/>`+ax(60,6,60,104)]
+];
+
+// ---------- page builders ----------
+const defPage=(o)=>`<div class="tile butter" style="grid-area:1/1/3/6;--i:0"><div class="lab">Key idea ${o.n}</div><div class="mid" style="font-size:clamp(1.6rem,2.6vw,2.4rem)">${o.term}</div><p class="end sm" style="margin:6px 0 0">${o.plain}</p></div>
+<div class="tile lilac dgt" style="grid-area:3/1/7/6;--i:1">${o.svg}</div>
+<div class="tile white" style="grid-area:1/6/4/13;--i:2"><div class="lab">Definition</div><p class="def">${o.def}</p>${o.extra||''}<div class="chipsrow">${o.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>
+<div class="tile pink" style="grid-area:4/6/7/9;--i:3"><div class="lab">⚠ Trap</div><p style="font-size:1rem">${o.trap}</p></div>
+<div class="tile char" style="grid-area:4/9/7/13;--i:4"><div class="lab">Tap to check</div><p style="font-size:.98rem;margin-bottom:8px">${o.q}</p><div class="opts" data-q="${o.qid}">${o.opts.map((t,i)=>`<button class="opt"${i===o.ok?' data-ok':''}>${t}</button>`).join('')}</div><div class="fb" aria-live="polite" data-ok="${o.okMsg}" data-bad="${o.badMsg}"></div></div>`;
+
+const P=[];
+// 1 cover
+P.push(`<div class="tile photo" style="grid-area:1/1/7/8"><img src="img/blondin.jpg" alt="Charles Blondin walking a high wire above Coney Island, holding a long balancing pole"><span class="credit">Charles Blondin over Coney Island · William H. Zerbe · Public domain, Wikimedia Commons</span></div>
+<div class="tile butter" style="grid-area:1/8/5/13;--i:1"><div class="lab">Rotation · chapter 1</div><h1>Why does a tightrope walker carry a long pole?</h1><p>The answer is one quantity: <b>moment of inertia</b>, how hard a body is to turn. In 15 minutes you'll define it, compute it, and use its two theorems on real JEE questions.</p><div class="lab" style="margin-top:14px">What you will learn</div><ol class="sm" style="margin:0;padding-left:20px;line-height:1.7"><li>What a rigid body and an axis are, and why v = ωr</li><li>Moment of inertia I = Σmr², felt with draggable beads</li><li>The parallel-axis and perpendicular-axis theorems</li><li>Eight standard results, then two real JEE Main questions</li></ol></div>
+<div class="tile sage" style="grid-area:5/8/7/10;--i:2"><div class="lab">Time needed</div><div class="big">15 min</div><div class="end sm">23 short pages</div></div>
+<div class="tile char" style="grid-area:5/10/7/13;--i:3"><div class="lab">Ready?</div><p class="sm" style="margin:0 0 6px">Page 2 opens with one quick question about the photo.</p><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge y hidden" id="dueBadge">Review due today</span><span class="badge o hidden" id="cardsBadge"></span></div>
+<div class="end" style="display:flex;flex-direction:column;gap:8px"><button class="btn y hidden" id="resumeBtn">Welcome back, continue from page <span id="resumeN"></span></button><button class="btn lt" id="startBtn">Start reading</button></div></div>`);
+// 2 gut check
+P.push(`<div class="tile photo" style="grid-area:1/1/7/6"><img src="img/blondin.jpg" alt="Tightrope walker with a long pole" style="object-position:30% 10%"><span class="credit">Public domain, Wikimedia Commons</span></div>
+<div class="tile lilac" style="grid-area:1/6/5/13;--i:1"><div class="lab">Quick guess · no marks, just think</div><h2>The pole is long and heavy at its ends. How does that help him stay up?</h2>
+<div class="opts" data-q="g2"><button class="opt">It makes him heavier, so the rope grips him harder</button><button class="opt" data-ok>Mass far from his body makes him hard to tip: any wobble turns slowly, giving him time to correct</button><button class="opt">It blocks the wind</button></div>
+<div class="fb" aria-live="polite" data-ok="Right. Mass far from the axis resists turning much more than mass close in (it counts with r²). That resistance is the moment of inertia, and page 7 lets you feel it." data-bad="Not quite. The trick is where the mass sits: mass far from the axis resists turning much more (it counts with r²). That resistance is the moment of inertia."></div></div>
+<div class="tile sage" style="grid-area:5/6/7/13;--i:2;flex-direction:row;align-items:center;gap:14px"><svg viewBox="0 0 220 110" style="width:42%;max-width:220px;flex:none" role="img" aria-label="A ring and a disc of the same mass and radius, each with its axis at the centre"><circle cx="55" cy="50" r="40" fill="none" stroke="#6b4fe0" stroke-width="8"/><circle cx="55" cy="50" r="4" fill="#e0631f"/><circle cx="165" cy="50" r="40" fill="#6b4fe0" fill-opacity=".45"/><circle cx="165" cy="50" r="4" fill="#e0631f"/><text x="55" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1d" font-family="Inter Tight,sans-serif">ring: I = MR²</text><text x="165" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="#1d1d1d" font-family="Inter Tight,sans-serif">disc: I = ½MR²</text></svg><div><div class="lab">Same mass, different shape</div><p style="margin:0">A ring and a disc, same mass, same radius. The ring has all its mass at the rim, so it is <b>twice</b> as hard to spin about its centre. Shape matters, not just mass.</p></div></div>`);
+// 3 rigid body
+P.push(defPage({n:'1 of 7',term:'Rigid body',plain:'A body that never changes shape: its particles keep their distances.',def:'A <b>rigid body</b> is a body with a perfectly definite and unchanging shape: the distance between every pair of particles of the body does not change.',chips:['ideal model','real bodies: nearly rigid'],svg:dRigid,trap:'No real body is perfectly rigid. We use the model when deformation is negligible, as for a wheel, a rod or a door.',q:'Which is closest to a rigid body?',qid:'q3',opts:['A steel ball bearing','A water balloon','A spring being stretched'],ok:0,okMsg:'Yes: its particles keep their spacing.',badMsg:'Its shape changes, so particle spacings change. The steel ball is the one.'}));
+// 4 axis + v = ωr
+P.push(defPage({n:'2 of 7',term:'Axis &amp; v = ωr',plain:'Every particle circles the same line, at the same ω. Farther out, faster.',def:'In pure rotation about a fixed <b>axis</b>, every particle moves in a circle in a plane ⊥ to the axis, centred on it. All particles share one '+gl('omega','angular velocity ω')+'; a particle at perpendicular distance r has speed <b>v = ωr</b>.',chips:['ω: rad s⁻¹','ω is the same for all particles','v differs'],svg:dAxis,trap:'r is the perpendicular distance from the axis, not the distance from some point or the body\'s centre.',q:'A particle at r moves at v. Another at 2r on the same wheel moves at…',qid:'q4',opts:['2v','v','v/2'],ok:0,okMsg:'Right: same ω, v = ωr, so double r gives double v.',badMsg:'Same ω for the whole body, and v = ωr, so 2r gives 2v.'}));
+// 5 rotational KE
+P.push(defPage({n:'3 of 7',term:'Rotational KE',plain:'Add up ½mv² for every particle and a new quantity falls out.',def:'K = Σ ½mᵢvᵢ² = Σ ½mᵢ(rᵢω)² = <b>½(Σmᵢrᵢ²)ω²</b>. The bracket depends only on how the mass is placed about the axis. We name it the '+gl('moi','moment of inertia')+' I, so <b>K = ½Iω²</b>.',chips:['compare K = ½mv²','I plays the role of m','ω plays the role of v'],svg:dKE,trap:'Do not use ½Mv² with one v for a spinning body: each particle has its own speed v = ωr. Use ½Iω², where ω is the same for all.',q:'Spin the same wheel twice as fast. Its rotational KE becomes…',qid:'q5',opts:['4×','2×','unchanged'],ok:0,okMsg:'Yes: K = ½Iω², so 2ω gives 4K.',badMsg:'K = ½Iω²; ω is squared, so 2ω gives 4K.'}));
+// 6 moment of inertia
+P.push(defPage({n:'4 of 7',term:'Moment of inertia',plain:'How strongly a body resists being turned about an axis: the rotational twin of mass.',def:'The <b>moment of inertia</b> of a body about an axis is <b>I = Σ mᵢrᵢ²</b>, where rᵢ is the perpendicular distance of the i-th particle from the axis. (For a continuous body, I = ∫r² dm.)',extra:'<p class="sm" style="margin:0 0 8px">It depends on the mass, its distribution about the axis, and the position and direction of the axis.</p>',chips:['<b>I</b>','unit: kg·m²','dimension: [ML²]','scalar'],svg:dMoI,trap:'I is NOT just mass. Same mass, same size, different I (ring vs disc). Change the axis and I changes too.',q:'Which change does NOT change a body\'s I about an axis?',qid:'q6',opts:['Spinning it faster','Moving the axis','Moving mass outward'],ok:0,okMsg:'Right: I depends on mass, its placement and the axis, never on how fast it spins.',badMsg:'That does change I. I depends on mass, its placement and the axis; spinning faster changes ω, not I.'}));
+// 7 interactive beads
+P.push(`<div class="tile lilac dgt" style="grid-area:1/1/5/8"><span class="tag">massless rod, 1 m long · axis ⊥ screen at the centre · drag the beads</span>${svg(600,400,'','beadSvg')}</div>
+<div class="tile white" style="grid-area:1/8/4/13;--i:1"><div class="lab">I = Σ mr², bead by bead</div><div class="bars" id="bars"></div><div class="end" style="display:flex;align-items:baseline;gap:10px"><span class="lab" style="margin:0">total</span><span class="big" id="Itot" style="font-size:clamp(2rem,3.6vw,3.2rem)">0</span><span>kg·m²</span></div></div>
+<div class="tile char" style="grid-area:4/8/7/13;--i:2"><div class="lab">Spin it · same energy every time (0.5 J)</div><p class="sm">K = ½Iω² is fixed, so <b>ω = √(2K/I)</b>. Spread the beads out, spin again, compare.</p><div class="big" id="wOut" style="font-size:clamp(1.8rem,3vw,2.8rem)">ω = –</div><div class="end" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn y" id="spinBtn">⟳ Spin it</button><button class="btn lt" id="resetBeads">Reset beads</button></div></div>
+<div class="tile butter" style="grid-area:5/1/7/8;--i:3"><div class="lab">What to notice</div><p>Drag one bead from the centre to the end: its bar grows with <b>r²</b>, not r. Twice as far, four times the I. That is why the walker's pole has its weight at the tips. <span class="sm" id="spinLog"></span></p></div>`);
+// 8 radius of gyration
+P.push(defPage({n:'5 of 7',term:'Radius of gyration',plain:'One distance that sums up how far out a body\'s mass sits.',def:'The <b>radius of gyration</b> k of a body about an axis is the distance from the axis of a mass point, of mass equal to the whole body, whose moment of inertia equals the body\'s: <b>I = Mk²</b>, so k = √(I/M).',chips:['<b>k</b>','unit: m','depends on axis','disc: k = R/√2'],svg:dK,trap:'k is not the radius of the body, and not the distance to the centre of mass. It changes when the axis changes.',q:'For a ring about its central axis (I = MR²), k = ?',qid:'q8',opts:['R','R/√2','R/2'],ok:0,okMsg:'Yes: MR² = Mk² gives k = R. All its mass is already at R.',badMsg:'MR² = Mk² gives k = R: all the ring\'s mass is already at R.'}));
+// 9 parallel axis theorem
+P.push(defPage({n:'6 of 7',term:'Parallel axis theorem',plain:'Know I through the centre of mass? Then you know it about any parallel axis.',def:'The moment of inertia of a body about any axis equals its moment of inertia about a parallel axis through its '+gl('cm','centre of mass')+', plus Md², where d is the distance between the two axes: <b>I = I<sub>cm</sub> + Md²</b>.',chips:['any body (3D too)','axes must be parallel','one axis through CM'],svg:dPAT,trap:'One of the two axes MUST pass through the CM. To go between two axes that both miss the CM, step to the CM axis first.',q:'A disc has I = ½MR² about its centre (⊥ plane). About a parallel axis through its rim?',qid:'q9',opts:['3/2 MR²','½MR²','5/4 MR²'],ok:0,okMsg:'Yes: ½MR² + MR² = 3/2 MR².',badMsg:'I = I_cm + Md² = ½MR² + MR² = 3/2 MR². (5/4 MR² is a tangent in the plane.)'}));
+// 10 parallel axis interactive
+P.push(`<div class="tile lilac dgt" style="grid-area:1/1/4/8"><span class="tag">uniform rod, mass M, length L · tap a mark or drag the axis</span>${svg(640,220,'','patRod')}</div>
+<div class="tile white dgt" style="grid-area:4/1/7/8;--i:1"><span class="tag">I / ML² against d / L (live)</span>${svg(640,240,'','patPlot')}</div>
+<div class="tile butter" style="grid-area:1/8/4/13;--i:2"><div class="lab">I = I<sub>cm</sub> + Md² = ML²/12 + Md²</div><label class="sm" for="dS" style="font-weight:600">axis distance from centre, d</label><input type="range" id="dS" min="0" max="50" value="0" step="1"><div class="mid" id="patOut">d = 0</div><div class="end sm" id="patOut2"></div></div>
+<div class="tile char" style="grid-area:4/8/7/13;--i:3"><div class="lab">Check the ends</div><p>At d = 0: <b>ML²/12</b>. At d = L/2: ML²/12 + ML²/4 = <b>ML²/3</b>, the rod-about-its-end result. The curve is a parabola: I grows with d², and is smallest through the CM.</p><div class="end" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn y" data-why="pat">Show me why</button><span class="sm" style="opacity:.8">Tap a mark on the rod to continue.</span></div></div>`);
+// 11 perpendicular axis
+P.push(defPage({n:'7 of 7',term:'Perpendicular axis theorem',plain:'For flat bodies: the two in-plane I\'s add up to the ⊥ one.',def:'For a '+gl('planar','planar body')+', the moment of inertia about an axis ⊥ to its plane equals the sum of its moments of inertia about two mutually ⊥ axes in the plane, all three meeting at one point: <b>I<sub>z</sub> = I<sub>x</sub> + I<sub>y</sub></b>.',chips:['planar bodies ONLY','x, y in plane','z ⊥ plane','common point'],svg:dPerp,trap:'It fails for 3D bodies: a sphere or cylinder is not planar. Use it on discs, rings, plates. Ring: I_z = MR², so each diameter = ½MR².',q:'Can you use I_z = I_x + I_y on a solid sphere?',qid:'q11',opts:['No: a sphere is not planar','Yes: it works for any body','Only if the sphere is uniform'],ok:0,okMsg:'Right. Only planar (laminar) bodies.',badMsg:'No. The proof needs every particle to lie in the x-y plane, so only planar bodies.'}));
+// 12 standard results
+P.push(`<div class="tile white" style="grid-area:1/1/7/9;padding:14px"><div class="shapes" id="shapes">${SH.map((s,i)=>`<button class="shape" data-i="${i}"><svg viewBox="0 0 120 110">${s[2]}</svg><span class="nm">${s[0]}</span><span class="fm q">tap to reveal</span></button>`).join('')}</div></div>
+<div class="tile butter" style="grid-area:1/9/4/13;--i:1"><div class="lab">Standard results</div><h2>Learn these eight.</h2><p>Guess each one in your head, then tap the shape to check. Dashed orange line = the axis.</p></div>
+<div class="tile sage" style="grid-area:4/9/6/13;--i:2"><div class="lab">Shapes checked</div><div class="big" id="shN">0 / 8</div></div>
+<div class="tile char" style="grid-area:6/9/7/13;--i:3;flex-direction:row;gap:8px;align-items:center;padding:12px 16px"><button class="btn y" id="showAll">Reveal all</button><button class="btn lt" data-why="build">Where does ½MR² come from?</button></div>`);
+// 13 flashcards
+P.push(`<div class="tile lilac" style="grid-area:1/1/7/8"><div class="lab">Recall · flashcards <span id="fcCount"></span></div><div class="card" id="fc" tabindex="0" role="button" aria-label="Flip card"><div class="ci"><div class="cf"><div class="lab">say the definition in your head, then tap to flip</div><div class="big" id="fcT"></div></div><div class="cb"><p id="fcD"></p></div></div></div>
+<div id="fcRate" style="display:flex;gap:8px;margin-top:12px" class="hidden"><button class="btn" data-r="again" style="flex:1;background:#c2408f">Again</button><button class="btn" data-r="good" style="flex:1">Good</button><button class="btn y" data-r="easy" style="flex:1">Easy</button></div></div>
+<div class="tile butter" style="grid-area:1/8/4/13;--i:1"><div class="lab">Why this works</div><p>Pulling a definition out of memory fixes it far better than rereading it. Be honest with the rating.</p></div>
+<div class="tile char" style="grid-area:4/8/7/13;--i:2"><div class="lab">When each card comes back</div><p class="sm">Again → box 1 (today) · Good → next box · Easy → skip one. Boxes repeat after 0 / 1 / 3 / 7 days.</p><div class="mid" id="fcBoxes"></div><div class="end sm" id="fcDone"></div></div>`);
+// 14 cloze
+const CZ=[['Moment of inertia I = Σmr², where r is the ',['perpendicular','straight-line','horizontal'],' distance of each particle from the axis.'],
+ ['The SI unit of moment of inertia is ',['kg·m²','kg·m','N·m'],'.'],
+ ['The perpendicular axis theorem applies only to ',['planar','symmetric','heavy'],' bodies.'],
+ ['In I = I_cm + Md², one of the two parallel axes must pass through the ',['centre of mass','end of the body','heaviest point'],'.']];
+P.push(`<div class="tile white" style="grid-area:1/1/7/9"><div class="lab">Recall · fill the blank</div>${CZ.map((c,i)=>{const o=[...c[1]].sort();return `<p class="cz">${i+1}. ${c[0]}<select data-c="${i}" aria-label="Blank ${i+1}"><option value="">choose…</option>${o.map(x=>`<option>${x}</option>`).join('')}</select>${c[2]}</p><div class="fb" id="czf${i}" aria-live="polite" style="margin:0 0 8px"></div>`}).join('')}</div>
+<div class="tile butter" style="grid-area:1/9/4/13;--i:1"><div class="lab">How it works</div><p>Pick the missing word. Wrong picks turn pink; try again.</p></div>
+<div class="tile sage" style="grid-area:4/9/7/13;--i:2"><div class="lab">Correct so far</div><div class="big" id="czN">0 / 4</div></div>`);
+// 15 match
+const MT=[['Rigid body','Distances between its particles never change'],['Moment of inertia','Σmr² about an axis'],['Radius of gyration','k with I = Mk²'],['Parallel axis theorem','I = I_cm + Md²'],['Perpendicular axis theorem','I_z = I_x + I_y for a flat body']];
+P.push(`<div class="tile white" style="grid-area:1/1/7/9"><div class="lab">Recall · match · tap a term, then its definition</div><div style="display:grid;grid-template-columns:1fr 1.4fr;gap:14px;flex:1;min-height:0"><div class="mcol" id="mTerms"></div><div class="mcol" id="mDefs"></div></div></div>
+<div class="tile lilac" style="grid-area:1/9/4/13;--i:1"><div class="lab">How it works</div><p>Wrong pairs shake and reset. Get all five.</p></div>
+<div class="tile sage" style="grid-area:4/9/7/13;--i:2"><div class="lab">Pairs matched</div><div class="big" id="mN">0 / 5</div></div>`);
+// 16 worked example
+P.push(`<div class="tile lilac dgt" style="grid-area:1/1/4/6">${svg(400,200,`<line x1="40" y1="100" x2="360" y2="100" stroke="#1d1d1d" stroke-width="8" stroke-linecap="round"/><circle cx="40" cy="100" r="18" fill="#6b4fe0"/><circle cx="360" cy="100" r="18" fill="#6b4fe0"/>`+ax(200,30,200,170)+T(200,150,'L = 2 m, M = 3 kg')+T(40,62,'1 kg','#6b4fe0')+T(360,62,'1 kg','#6b4fe0'))}</div>
+<div class="tile butter" style="grid-area:4/1/7/6;--i:1"><div class="lab">Worked example</div><p>A uniform rod (3 kg, 2 m) has a 1 kg bead fixed at each end. Find I about the axis ⊥ to the rod through its centre.</p></div>
+<div class="tile white" style="grid-area:1/6/7/13;--i:2"><div class="lab">Solution, step by step</div><div class="steps" id="wsteps">
+<div class="ln">① Split it: I adds up (it is a scalar). I = I<sub>rod</sub> + I<sub>beads</sub>.</div>
+<div class="ln hidden">② Rod about centre: ML²/12 = 3 × 2² / 12 = <b>1 kg·m²</b>.</div>
+<div class="ln hidden">③ Beads are points at r = L/2 = 1 m: Σmr² = 1×1² + 1×1² = <b>2 kg·m²</b>.</div>
+<div class="ln hidden">④ Total: I = 1 + 2 = <b>3 kg·m²</b>. The two small beads beat the heavier rod, because they sit at the largest r.</div></div>
+<div class="end"><button class="btn" id="wNext">Show next step</button></div></div>`);
+// 17 faded example
+P.push(`<div class="tile lilac dgt" style="grid-area:1/1/4/6">${svg(400,200,`<circle cx="200" cy="100" r="70" fill="#6b4fe0" fill-opacity=".35" stroke="#6b4fe0" stroke-width="2"/><circle cx="200" cy="100" r="4" fill="#1d1d1d"/><circle cx="270" cy="100" r="6" fill="#e0631f"/>`+T(300,90,'axis ⊙ at rim','#e0631f',13,'start')+T(200,192,'M = 2 kg, R = 0.5 m, axis ⊥ plane'))}</div>
+<div class="tile butter" style="grid-area:4/1/7/6;--i:1"><div class="lab">Faded example · you finish it</div><p>A uniform disc (2 kg, radius 0.5 m). Find I about an axis ⊥ to its plane through a point on its rim.</p></div>
+<div class="tile white" style="grid-area:1/6/7/13;--i:2"><div class="lab">Steps (some blank)</div><div class="steps">
+<div class="ln">① Which theorem? The axis is parallel to the central ⊥ axis, so: parallel axis, I = I<sub>cm</sub> + Md².</div>
+<div class="ln">② I<sub>cm</sub> = ½MR² = ½ × 2 × 0.5² = <span class="num" style="display:inline-flex"><input id="f1" inputmode="decimal" autocomplete="off" aria-label="I_cm in kg m squared" style="width:100px;min-height:40px"> kg·m²</span></div>
+<div class="ln">③ d = R, so Md² = 2 × 0.5² = 0.5 kg·m².</div>
+<div class="ln">④ I = I<sub>cm</sub> + Md² = <span class="num" style="display:inline-flex"><input id="f2" inputmode="decimal" autocomplete="off" aria-label="Total I in kg m squared" style="width:100px;min-height:40px"> kg·m²</span></div></div>
+<div class="end"><button class="btn" id="fChk">Check</button><div class="fb" id="ffb" aria-live="polite"></div></div></div>`);
+// 18 your turn
+P.push(`<div class="tile lilac dgt" style="grid-area:1/1/4/6">${svg(400,200,`<circle cx="200" cy="100" r="70" fill="none" stroke="#6b4fe0" stroke-width="7"/>`+ax(110,100,290,100)+T(200,192,'M = 1 kg, R = 0.2 m, axis = a diameter'))}</div>
+<div class="tile butter" style="grid-area:4/1/7/6;--i:1"><div class="lab">Your turn</div><p>A thin ring (1 kg, radius 0.2 m). Find its moment of inertia about a <b>diameter</b>.</p><p class="sm">Hint: you know I about the ⊥ central axis. The ring is flat…</p><div class="end"><button class="btn lt" data-why="perp">Show me the trick on a disc</button></div></div>
+<div class="tile white" style="grid-area:1/6/7/13;--i:2"><div class="lab">Type your answer</div><div class="num"><span style="font-weight:600">I =</span><input id="y1" inputmode="decimal" autocomplete="off" aria-label="I about a diameter in kg m squared"><span style="font-weight:600">kg·m²</span><button class="btn" id="yChk">Check</button></div><div class="fb" id="yfb" aria-live="polite"></div>
+<div class="steps hidden" id="ysol" style="margin-top:10px"><div class="ln">I<sub>z</sub> (⊥ axis) = MR² = 1 × 0.2² = 0.04 kg·m²</div><div class="ln">Perpendicular axis theorem, two equal diameters: I<sub>z</sub> = I<sub>d</sub> + I<sub>d</sub></div><div class="ln">I<sub>d</sub> = 0.04 / 2 = <b>0.02 kg·m²</b> (= ½MR²)</div></div></div>`);
+// 19 PYQ 1
+P.push(`<div class="tile lilac dgt" style="grid-area:1/1/4/6">${svg(400,200,`<circle cx="100" cy="100" r="50" fill="#6b4fe0" fill-opacity=".45" stroke="#6b4fe0" stroke-width="2"/><circle cx="300" cy="100" r="50" fill="#6b4fe0" fill-opacity=".45" stroke="#6b4fe0" stroke-width="2"/><line x1="150" y1="100" x2="250" y2="100" stroke="#1d1d1d" stroke-width="7"/>`+ax(200,20,200,180)+T(175,88,'2R',null,13)+T(100,105,'M, R',null,13)+T(300,105,'M, R',null,13)+T(200,195,'rod: mass M, length 2R','#5d5b57',13))}</div>
+<div class="tile white" style="grid-area:1/6/4/13;--i:1"><span class="badge">JEE Main · 10 Jan 2019, Shift 2</span><p style="margin-top:10px">Two identical spherical balls of mass M and radius R each are stuck on two ends of a rod of length 2R and mass M (see figure). The moment of inertia of the system about the axis passing perpendicularly through the centre of the rod is: <b>(x/15) MR²</b>. Find x.</p><p class="sm" style="color:var(--mut)">The original is multiple choice; here you type the number.</p></div>
+<div class="tile butter" style="grid-area:4/1/7/6;--i:2"><div class="lab">time on this question</div><div class="big" id="tm19">0:00</div><div class="num end"><span style="font-weight:600">x =</span><input id="in19" inputmode="decimal" autocomplete="off" aria-label="x"><button class="btn" id="chk19">Check</button></div><div class="fb" id="fb19" aria-live="polite"></div><button class="btn lt hidden" id="show19" style="align-self:flex-start">Show solution</button></div>
+<div class="tile char" style="grid-area:4/6/7/13;--i:3"><div class="lab">Solution</div><div class="steps hidden" id="sol19"><div class="ln">Rod about centre: M(2R)²/12 = MR²/3</div><div class="ln">Each ball's centre is R + R = 2R from the axis. Parallel axis: ⅖MR² + M(2R)² = 22/5 MR²</div><div class="ln">Two balls: 44/5 MR² = 132/15 MR²; plus rod 5/15 MR²</div><div class="ln">I = <b>137/15 MR²</b>, so x = 137</div></div><p class="sm" id="lock19">Answer first, then the solution appears here.</p></div>`);
+// 20 PYQ 2
+P.push(`<div class="tile lilac dgt" style="grid-area:1/1/4/6">${svg(400,200,`<ellipse cx="110" cy="100" rx="70" ry="70" fill="#6b4fe0" fill-opacity=".35" stroke="#6b4fe0" stroke-width="2"/>`+ax(40,20,40,180)+`<circle cx="290" cy="100" r="70" fill="#2f7a56" fill-opacity=".35" stroke="#2f7a56" stroke-width="2"/>`+ax(220,20,220,180)+T(110,105,'disc 4 kg',null,13)+T(290,105,'sphere 5 kg',null,13)+T(200,196,'tangent in the disc\'s plane · tangent to the sphere','#5d5b57',12))}</div>
+<div class="tile white" style="grid-area:1/6/4/13;--i:1"><span class="badge">JEE Main · 25 Jan 2023, Shift 2</span><p style="margin-top:10px">If a solid sphere of mass 5 kg and a disc of mass 4 kg have the same radius, then the ratio of moment of inertia of the disc about a tangent in its plane to the moment of inertia of the sphere about its tangent will be x/7. The value of x is ____.</p></div>
+<div class="tile butter" style="grid-area:4/1/7/6;--i:2"><div class="lab">time on this question</div><div class="big" id="tm20">0:00</div><div class="num end"><span style="font-weight:600">x =</span><input id="in20" inputmode="decimal" autocomplete="off" aria-label="x"><button class="btn" id="chk20">Check</button></div><div class="fb" id="fb20" aria-live="polite"></div><button class="btn lt hidden" id="show20" style="align-self:flex-start">Show solution</button></div>
+<div class="tile char" style="grid-area:4/6/7/13;--i:3"><div class="lab">Solution</div><div class="steps hidden" id="sol20"><div class="ln">Disc, diameter (perpendicular axis): ½(½mR²) = ¼mR². Tangent in plane (parallel axis): ¼mR² + mR² = 5/4 mR² = 5/4 × 4 R² = 5R²</div><div class="ln">Sphere, tangent (parallel axis): ⅖mR² + mR² = 7/5 mR² = 7/5 × 5 R² = 7R²</div><div class="ln">Ratio = 5R² / 7R² = 5/7, so <b>x = 5</b></div></div><p class="sm" id="lock20">Answer first, then the solution appears here.</p></div>`);
+// 21 teacher's tricks
+P.push(`<div class="tile lilac dgt" style="grid-area:1/1/7/8"><span class="tag">tap the figure for the next step</span><div id="tutFig" style="height:100%;cursor:pointer"></div></div>
+<div class="tile butter" style="grid-area:1/8/3/13;--i:1"><div class="lab">Teacher's tricks · pick one</div><div id="tutPick" class="tpick"></div></div>
+<div class="tile white" style="grid-area:3/8/6/13;--i:2"><div class="lab" id="tutStep">Step 1</div><p id="tutTxt" style="font-size:1.08rem"></p><div class="mid" id="tutVal" style="color:var(--r1)"></div><div class="fb" id="tutFb" aria-live="polite"></div></div>
+<div class="tile char" style="grid-area:6/8/7/13;--i:3;flex-direction:row;align-items:center;gap:8px;padding:12px 16px"><button class="btn lt" id="tutBack">Back</button><button class="btn y" id="tutNext" style="flex:1">Next step</button></div>`);
+// 22 notes
+P.push(`<div class="tile white printme" style="grid-area:1/1/7/13;padding:18px 22px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><h2 style="margin:0">One-page notes · Moment of Inertia</h2><div class="sp"></div><button class="btn noprint" id="printBtn">Print / save PDF</button></div>
+<div class="notes">
+<div><h3>Rigid body</h3><p>Distance between every pair of particles stays fixed.</p>
+<h3>Axis of rotation</h3><p>Fixed line; each particle moves in a circle ⊥ to it, centred on it.</p>
+<h3>Angular velocity</h3><p>ω = dθ/dt (rad/s), same for every particle. <b>v = ωr</b>, r = ⊥ distance from axis.</p>
+<h3>Rotational KE</h3><p>K = Σ½mv² = <b>½Iω²</b>. I is the rotational twin of mass.</p></div>
+<div><h3>Moment of inertia</h3><p><b>I = Σmᵢrᵢ²</b> (= ∫r²dm). Scalar, kg·m², [ML²]. Depends on mass, its distribution, and the axis. Not just mass.</p>
+<h3>Radius of gyration</h3><p><b>I = Mk²</b>, k = √(I/M). Depends on the axis.</p>
+<h3>Parallel axis theorem</h3><p><b>I = I<sub>cm</sub> + Md²</b>. Any body; one axis must pass through CM; I is least through CM.</p>
+<h3>Perpendicular axis theorem</h3><p><b>I<sub>z</sub> = I<sub>x</sub> + I<sub>y</sub></b>. Planar bodies only; x, y in plane, z ⊥, one common point.</p></div>
+<div><h3>Standard results</h3><table class="std">
+<tr><td>Ring, centre ⊥ plane</td><td>MR²</td></tr><tr><td>Ring, diameter</td><td>½MR²</td></tr><tr><td>Disc, centre ⊥ plane</td><td>½MR²</td></tr><tr><td>Disc, diameter</td><td>¼MR²</td></tr><tr><td>Disc, tangent in plane</td><td>5/4 MR²</td></tr><tr><td>Rod, centre ⊥</td><td>ML²/12</td></tr><tr><td>Rod, end ⊥</td><td>ML²/3</td></tr><tr><td>Solid sphere, diameter</td><td>⅖MR²</td></tr><tr><td>Solid sphere, tangent</td><td>7/5 MR²</td></tr><tr><td>Hollow sphere, diameter</td><td>⅔MR²</td></tr><tr><td>Solid cylinder, own axis</td><td>½MR²</td></tr></table>
+<h3>Traps</h3><p>r is ⊥ distance from the axis · perpendicular theorem never on spheres/cylinders · go via CM between two parallel axes.</p></div>
+</div></div>`);
+// 23 end
+P.push(`<div class="tile butter" style="grid-area:1/1/4/6"><div class="lab">Chapter done</div><h2>Three things to keep</h2><p class="sm">① I = Σmr²: mass far from the axis counts with r².<br>② I = I<sub>cm</sub> + Md² for any parallel axis.<br>③ I<sub>z</sub> = I<sub>x</sub> + I<sub>y</sub>, flat bodies only.</p></div>
+<div class="tile sage" style="grid-area:1/6/4/9;--i:1"><div class="lab">checks right (first try)</div><div class="big" id="scoreOut">–</div></div>
+<div class="tile char" style="grid-area:1/9/4/13;--i:2"><div class="lab">To review later</div><p id="endCards"></p><p id="endPyq" class="sm"></p><p class="sm">🔥 streak: <b id="endStreak"></b></p></div>
+<div class="tile lilac dgt" style="grid-area:4/1/7/6;--i:3">${svg(400,220,`<rect x="80" y="30" width="200" height="170" rx="6" fill="#fff" stroke="#1d1d1d" stroke-width="3"/><circle cx="80" cy="60" r="6" fill="#1d1d1d"/><circle cx="80" cy="170" r="6" fill="#1d1d1d"/><circle cx="262" cy="115" r="8" fill="#e0631f"/>`+arw(330,115,272,115,'#e0631f')+T(80,215,'hinge',null,13)+T(330,100,'push here','#e0631f',13))}</div>
+<div class="tile white" style="grid-area:4/6/7/13;--i:4"><div class="lab">Next chapter · Torque</div><h2>Why is a door handle always on the side far from the hinges?</h2><p>Push near the hinge and the door barely moves. Push at the handle and it swings. Next we measure the turning effect of a force, and see why a body with a larger I is slower to spin up.</p><p class="end sm" style="color:var(--mut)">The Torque chapter is being written.</p></div>`);
+
+const N=P.length;
+$('#main').innerHTML=P.map((h,i)=>`<section class="page" data-p="${i+1}">${h}</section>`).join('');
+
+// ---------- state ----------
+let streak=S.get('streak',0), lastDay=S.get('lastDay',null);
+if(lastDay!==today){streak=(lastDay&&addDays(lastDay,1)===today)?streak+1:1;S.set('streak',streak);S.set('lastDay',today)}
+$('#streakN').textContent=streak;
+const pyq=S.get('pyq',{})||{};
+if(Object.values(pyq).some(r=>r&&r.correct&&addDays(r.firstDone,3)<=today))$('#dueBadge').classList.remove('hidden');
+let cards=S.get('cards',{})||{};
+const dueCards=()=>Object.values(cards).filter(c=>c&&c.due<=today).length;
+{const n=dueCards();if(n){$('#cardsBadge').textContent=n+' card'+(n>1?'s':'')+' due';$('#cardsBadge').classList.remove('hidden')}}
+let fs=S.get('fs',16);const setFs=()=>{document.documentElement.style.fontSize=fs+'px';S.set('fs',fs)};setFs();
+$('#aMinus').onclick=()=>{fs=Math.max(13,fs-1);setFs()};$('#aPlus').onclick=()=>{fs=Math.min(21,fs+1);setFs()};
+$('#focusBtn').onclick=()=>{const on=document.body.classList.toggle('focus');$('#focusBtn').setAttribute('aria-pressed',on)};
+$('#unfocus').onclick=()=>{document.body.classList.remove('focus');$('#focusBtn').setAttribute('aria-pressed',false)};
+const gated=new Set([2,3,4,5,6,7,8,9,10,11,13,14,15,17,18,19,20]);
+const answered=new Set(); const score={};
+let cur=1;
+const done=p=>{answered.add(p);updNav()};
+
+// ---------- glossary drawer + popovers ----------
+const renderG=q=>{q=(q||'').toLowerCase();$('#glist').innerHTML=Object.values(G).sort((a,b)=>a[0].localeCompare(b[0])).filter(g=>(g[0]+g[1]).toLowerCase().includes(q)).map(g=>`<div><b>${g[0]}</b>${g[1]}</div>`).join('')||'<div>No match.</div>'};
+renderG();
+const openG=o=>{$('#gloss').classList.toggle('open',o);$('#gloss').setAttribute('aria-hidden',!o);$('#glossBtn').setAttribute('aria-expanded',o);if(o)$('#gq').focus()};
+$('#glossBtn').onclick=()=>openG(!$('#gloss').classList.contains('open'));$('#glossX').onclick=()=>openG(false);
+$('#gq').addEventListener('input',e=>renderG(e.target.value));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){openG(false);document.body.classList.remove('focus')}});
+const pop=$('#pop');
+const showPop=t=>{const g=G[t.dataset.g];pop.innerHTML=`<b>${g[0]}</b><br>${g[1]}`;pop.classList.remove('hidden');const r=t.getBoundingClientRect();let x=Math.min(r.left,innerWidth-320);pop.style.left=Math.max(8,x)+'px';const below=r.bottom+8;pop.style.top=(below+120>innerHeight?r.top-8-pop.offsetHeight:below)+'px'};
+document.addEventListener('mouseover',e=>{const t=e.target.closest('.gl');if(t)showPop(t)});
+document.addEventListener('mouseout',e=>{if(e.target.closest('.gl'))pop.classList.add('hidden')});
+document.addEventListener('focusin',e=>{const t=e.target.closest&&e.target.closest('.gl');if(t)showPop(t)});
+document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('.gl'))pop.classList.add('hidden')});
+document.addEventListener('click',e=>{const t=e.target.closest('.gl');if(t){e.stopPropagation();showPop(t)}else pop.classList.add('hidden')});
+
+// ---------- generic quiz ----------
+$$('.opts[data-q]').forEach(box=>{const p=+box.closest('.page').dataset.p;const fb=box.parentElement.querySelector('.fb');let first=true;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.hasAttribute('data-ok');
+  box.querySelectorAll('.opt').forEach(x=>x.classList.remove('no'));
+  if(ok){b.classList.add('ok');fb.textContent=fb.dataset.ok}else{b.classList.add('no');fb.textContent=fb.dataset.bad;box.querySelector('[data-ok]').classList.add('ok')}
+  if(first){score['p'+p]=ok;first=false}done(p)})});
+
+// ---------- page 7: beads ----------
+const B0=[{m:1,r:-0.3,c:'#6b4fe0'},{m:2,r:0.1,c:'#2f7a56'},{m:1,r:0.4,c:'#e0631f'}];
+let beads=B0.map(b=>({...b}));let ang=0,spinning=false;
+const BS=$('#beadSvg'),CX=300,CY=200,PXM=400; // 400 px per metre
+const Itot=()=>beads.reduce((s,b)=>s+b.m*b.r*b.r,0);
+function drawBeads(){
+ const ca=Math.cos(ang),sa=Math.sin(ang);const P2=r=>[CX+r*PXM*ca,CY+r*PXM*sa];
+ const e1=P2(-0.5),e2=P2(0.5);
+ let s=`<circle cx="${CX}" cy="${CY}" r="170" fill="none" stroke="#c9c4ef" stroke-dasharray="3 6"/><line x1="${e1[0]}" y1="${e1[1]}" x2="${e2[0]}" y2="${e2[1]}" stroke="#1d1d1d" stroke-width="6" stroke-linecap="round"/>`;
+ if(!spinning&&ang===0){for(let t=-5;t<=5;t++){const x=CX+t*0.1*PXM;s+=`<line x1="${x}" y1="${CY+10}" x2="${x}" y2="${CY+(t%5===0?22:16)}" stroke="#9b978d" stroke-width="1.5"/>`}s+=T(CX-200,CY+40,'0.5 m','#9b978d',12)+T(CX+200,CY+40,'0.5 m','#9b978d',12)}
+ s+=`<circle cx="${CX}" cy="${CY}" r="9" fill="#fff" stroke="#e0631f" stroke-width="3"/><circle cx="${CX}" cy="${CY}" r="3" fill="#e0631f"/>`;
+ beads.forEach((b,i)=>{const p=P2(b.r);const rad=10+b.m*6;s+=`<g class="bead" data-i="${i}" tabindex="0" role="slider" aria-label="Bead ${i+1}, ${b.m} kg" aria-valuenow="${b.r.toFixed(2)}" aria-valuemin="-0.5" aria-valuemax="0.5"><circle cx="${p[0]}" cy="${p[1]}" r="${rad}" fill="${b.c}" stroke="#fff" stroke-width="3"/><text x="${p[0]}" y="${p[1]+5}" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter Tight">${b.m}</text></g>`});
+ if(!spinning&&ang===0)beads.forEach(b=>{s+=T(CX+b.r*PXM,CY-34,Math.abs(b.r).toFixed(2)+' m',b.c,13)});
+ s+=T(CX,390,'axis ⊙ (into the screen)','#e0631f',13);
+ BS.innerHTML=s;
+ const I=Itot();const mx=Math.max(...beads.map(b=>b.m*0.25));
+ $('#bars').innerHTML=beads.map((b,i)=>{const v=b.m*b.r*b.r;return `<div class="brow"><span style="color:${b.c}">${b.m} kg bead</span><div class="btrack"><i style="width:${(v/mx*100).toFixed(1)}%;background:${b.c}"></i></div><span>${v.toFixed(3)}</span></div>`}).join('')+`<div class="sm" style="color:var(--mut)">bar = m·r² in kg·m² (full bar = bead at the end)</div>`;
+ $('#Itot').textContent=I.toFixed(3);
+ if(!spinning)BS.querySelectorAll('.bead').forEach(g=>{const i=+g.dataset.i;
+  g.addEventListener('pointerdown',e=>{e.preventDefault();g.setPointerCapture(e.pointerId);const mv=ev=>{const pt=BS.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(BS.getScreenCTM().inverse());setR(i,(q.x-CX)/PXM,false)};const up=()=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);drawBeads()};g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up)});
+  g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();setR(i,beads[i].r+(e.key==='ArrowRight'?0.02:-0.02),true)}})});
+}
+function setR(i,r,refocus){if(spinning)return;r=Math.max(-0.5,Math.min(0.5,Math.round(r*100)/100));beads[i].r=r;ang=0;
+ const I=Itot();
+ // update in place while dragging to keep pointer capture
+ const g=BS.querySelector(`.bead[data-i="${i}"]`);if(!refocus&&g){const c=g.querySelector('circle'),t=g.querySelector('text');const x=CX+r*PXM;c.setAttribute('cx',x);t.setAttribute('x',x);g.setAttribute('aria-valuenow',r.toFixed(2));
+  $('#Itot').textContent=I.toFixed(3);const mx=Math.max(...beads.map(b=>b.m*0.25));const bi=$$('#bars .btrack i')[i];if(bi)bi.style.width=(beads[i].m*r*r/mx*100).toFixed(1)+'%';$$('#bars .brow span:last-child')[i].textContent=(beads[i].m*r*r).toFixed(3);done(7);return}
+ drawBeads();done(7);if(refocus)BS.querySelector(`.bead[data-i="${i}"]`).focus({preventScroll:true})}
+const KE=0.5;let spinLog=[];
+$('#spinBtn').onclick=()=>{if(spinning)return;const I=Math.max(Itot(),1e-4);const w=Math.sqrt(2*KE/I);
+ $('#wOut').textContent='ω = '+w.toFixed(2)+' rad/s';spinLog.push('I = '+I.toFixed(3)+' → ω = '+w.toFixed(2));spinLog=spinLog.slice(-3);$('#spinLog').textContent='Your spins: '+spinLog.join(' · ');
+ spinning=true;const t0=performance.now(),dur=4000;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const step=t=>{const dt=Math.min(t-t0,dur);ang=w*dt/1000;drawBeads();if(dt<dur&&!reduce&&cur===7)requestAnimationFrame(step);else{spinning=false;ang=0;drawBeads()}};
+ if(reduce){spinning=false;drawBeads()}else requestAnimationFrame(step);done(7)};
+$('#resetBeads').onclick=()=>{if(spinning)return;beads=B0.map(b=>({...b}));ang=0;drawBeads()};
+drawBeads();
+
+// ---------- page 10: parallel axis ----------
+const PST=[[0,'centre'],[0.1,'L/10'],[0.25,'L/4'],[0.4,'2L/5'],[0.5,'end']];
+function drawPAT(){const d=+$('#dS').value/100;// d/L
+ const R=$('#patRod'),x0=60,x1=460,cy=80,L=x1-x0,ax0=(x0+x1)/2+d*L;
+ R.innerHTML=`<line x1="${x0}" y1="${cy}" x2="${x1}" y2="${cy}" stroke="#1d1d1d" stroke-width="12" stroke-linecap="round"/><circle cx="${(x0+x1)/2}" cy="${cy}" r="5" fill="#fff"/>`+T((x0+x1)/2,cy+36,'CM',null,13)+`<g class="axg"><rect x="${ax0-14}" y="14" width="28" height="80" fill="transparent"/>`+ax(ax0,20,ax0,125)+`</g>`+(d>0?arw((x0+x1)/2,cy-30,ax0,cy-30,'#6b4fe0')+T(((x0+x1)/2+ax0)/2,cy-40,'d','#6b4fe0'):'')+T(x0,cy+36,'end','#9b978d',12)+T(x1,cy+36,'end','#9b978d',12)+PST.map(([v,l])=>{const x=(x0+x1)/2+v*L,on=Math.abs(v-d)<1e-9;return `<g class="pst" data-v="${v}" tabindex="0" role="button" aria-label="Axis at ${l} from centre"><circle cx="${x}" cy="${cy+62}" r="13" fill="${on?'#e0631f':'#fff'}" stroke="#1d1d1d" stroke-width="2"/>${T(x,cy+92,l,on?'#e0631f':'#5d5b57',12)}</g>`}).join('');
+ {const Ib=1/12+d*d,H=150,sc=H/(1/3+.0001),bx=585,by=185,h1=(1/12)*sc,h2=d*d*sc;R.innerHTML+=`<rect x="${bx}" y="${by-h1}" width="34" height="${h1}" fill="#6b4fe0"/><rect x="${bx}" y="${by-h1-h2}" width="34" height="${h2}" fill="#e0631f"/>`+T(bx+17,by+18,'I',null,13)+T(bx+17,by-h1-h2-8,(Ib).toFixed(3),'#1d1d1d',12)}
+ R.querySelectorAll('.pst').forEach(g=>{const f=()=>{$('#dS').value=Math.round(+g.dataset.v*100);drawPAT();done(10)};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+ const ag=R.querySelector('.axg');if(ag)ag.onpointerdown=e=>{e.preventDefault();const mv=ev=>{const pt=R.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(R.getScreenCTM().inverse());const v=Math.max(0,Math.min(.5,(q.x-(x0+x1)/2)/L));const near=PST.reduce((a,b)=>Math.abs(b[0]-v)<Math.abs(a[0]-v)?b:a);$('#dS').value=Math.round(near[0]*100);drawPAT();done(10)};const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+ const I=1/12+d*d;
+ const Pp=$('#patPlot'),px0=60,px1=610,py0=200,py1=30,X=v=>px0+v/0.5*(px1-px0),Y=v=>py0-v/0.35*(py0-py1);
+ let path='';for(let i=0;i<=50;i++){const t=i/100;path+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(1/12+t*t).toFixed(1)}
+ let s=`<line x1="${px0}" y1="${py0}" x2="${px1}" y2="${py0}" stroke="#9b978d"/><line x1="${px0}" y1="${py0}" x2="${px0}" y2="${py1}" stroke="#9b978d"/>`;
+ [[1/12,'1/12'],[1/3,'1/3']].forEach(([v,l])=>s+=`<line x1="${px0}" y1="${Y(v)}" x2="${px1}" y2="${Y(v)}" stroke="#e5e2da" stroke-dasharray="4 4"/>`+T(px0-8,Y(v)+5,l,'#5d5b57',13,'end'));
+ [0,0.1,0.2,0.3,0.4,0.5].forEach(v=>s+=T(X(v),py0+20,v===0.5?'½':v,'#5d5b57',12));
+ s+=`<path d="${path}" fill="none" stroke="#6b4fe0" stroke-width="3"/><circle cx="${X(d)}" cy="${Y(I)}" r="8" fill="#e0631f" stroke="#fff" stroke-width="3"/>`+T(px1,py0+36,'d / L','#5d5b57',12,'end');
+ Pp.innerHTML=s;
+ $('#patOut').textContent=`d = ${d.toFixed(2)} L → I = ${I.toFixed(4)} ML²`;
+ $('#patOut2').innerHTML=d===0.25?'Quarter way: ML²/12 + ML²/16 = <b>7ML²/48</b>':d===0?'Through the CM: ML²/12 ≈ 0.0833 ML² (the minimum)':d===0.5?'At the end: ML²/12 + ML²/4 = <b>ML²/3</b> ✓':`= ${(1/12).toFixed(4)} + ${(d*d).toFixed(4)} (the Md² part)`}
+$('#dS').addEventListener('input',()=>{drawPAT();done(10)});drawPAT();
+
+// ---------- page 12: shapes ----------
+const revealed=new Set();
+const revealShape=b=>{const i=+b.dataset.i;const f=b.querySelector('.fm');f.textContent=SH[i][1];f.classList.remove('q');revealed.add(i);$('#shN').textContent=revealed.size+' / 8'};
+$$('#shapes .shape').forEach(b=>b.onclick=()=>revealShape(b));
+$('#showAll').onclick=()=>$$('#shapes .shape').forEach(revealShape);
+
+// ---------- page 13: flashcards (Leitner) ----------
+const FC=['rigid','axis','omega','ke','moi','k','pat','perp'];
+const INT=[0,1,3,7];
+let queue=FC.filter(id=>!cards[id]||cards[id].due<=today);if(!queue.length)queue=[...FC];
+const seen=new Set();let fi=0;
+const boxes=()=>{const b=[0,0,0,0];FC.forEach(id=>{const c=cards[id];b[(c?c.box:1)-1]++});return b};
+function showFC(){$('#fc').classList.remove('flip');$('#fcRate').classList.add('hidden');
+ const b=boxes();$('#fcBoxes').innerHTML=b.map((n,i)=>`<span style="display:inline-block;margin-right:14px">${i+1}<sub style="font-size:.6em;opacity:.7"> box</sub> <span style="color:var(--butter)">${n}</span></span>`).join('');
+ if(!queue.length){$('#fcT').textContent='Deck done ✓';$('#fcD').textContent='Come back when cards are due.';$('#fcCount').textContent='';$('#fcDone').textContent='All cards rated. '+dueCards()+' due again today.';return}
+ const id=queue[0];$('#fcT').textContent=G[id][0];$('#fcD').textContent=G[id][1];$('#fcCount').textContent='· '+queue.length+' in this round'}
+const flip=()=>{if(!queue.length)return;$('#fc').classList.toggle('flip');if($('#fc').classList.contains('flip'))$('#fcRate').classList.remove('hidden')};
+$('#fc').onclick=flip;$('#fc').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
+$$('#fcRate .btn').forEach(b=>b.onclick=()=>{const id=queue.shift();const c=cards[id]||{box:1};const r=b.dataset.r;
+ c.box=r==='again'?1:Math.min(4,(cards[id]?c.box:1)+(r==='easy'?2:1));c.due=addDays(today,INT[c.box-1]);cards[id]=c;S.set('cards',cards);
+ seen.add(id);if(r==='again')queue.push(id);
+ if(FC.every(x=>seen.has(x))||!queue.length)done(13);
+ showFC()});
+showFC();
+
+// ---------- page 14: cloze ----------
+const czOk=new Set();let czFirst={};
+$$('.cz select').forEach(s=>s.addEventListener('change',()=>{const i=+s.dataset.c;if(!s.value)return;const ok=s.value===CZ[i][1][0];
+ s.classList.toggle('ok',ok);s.classList.toggle('no',!ok);$('#czf'+i).textContent=ok?'✓':'Not that one. Look back at the definition and try again.';
+ if(!(i in czFirst))czFirst[i]=ok;if(ok){czOk.add(i);s.disabled=true}
+ $('#czN').textContent=czOk.size+' / 4';if(Object.keys(czFirst).length===4){score.p14=Object.values(czFirst).every(Boolean);done(14)}}));
+
+// ---------- page 15: match ----------
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let mSel=null,mDone=0,mMiss=0;
+$('#mTerms').innerHTML=MT.map((m,i)=>`<button class="mi" data-t="${i}">${m[0]}</button>`).join('');
+$('#mDefs').innerHTML=shuf(MT.map((m,i)=>[m[1],i])).map(d=>`<button class="mi" data-d="${d[1]}">${d[0]}</button>`).join('');
+$$('#mTerms .mi').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;$$('#mTerms .mi').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');mSel=b});
+$$('#mDefs .mi').forEach(b=>b.onclick=()=>{if(!mSel||b.classList.contains('done'))return;
+ if(mSel.dataset.t===b.dataset.d){[mSel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done')});mSel=null;mDone++;$('#mN').textContent=mDone+' / 5';if(mDone===5){score.p15=mMiss===0;done(15)}}
+ else{mMiss++;const a=mSel;[a,b].forEach(x=>{x.classList.add('no')});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove('no','sel'))},400);mSel=null}});
+
+// ---------- page 16: worked ----------
+$('#wNext').onclick=()=>{const h=$('#wsteps .ln.hidden');if(h)h.classList.remove('hidden');if(!$('#wsteps .ln.hidden')){$('#wNext').disabled=true;$('#wNext').textContent='All steps shown'}};
+
+// ---------- page 17: faded ----------
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+$('#fChk').onclick=()=>{const a=parseFloat($('#f1').value),b=parseFloat($('#f2').value);const ok1=near(a,0.25),ok2=near(b,0.75);
+ $('#ffb').textContent=ok1&&ok2?'✓ Both right: 0.25 + 0.5 = 0.75 kg·m² (that is 3/2 MR²).':!ok1?'Step ②: ½ × 2 × 0.25 = 0.25.':'Step ④: add I_cm and Md²: 0.25 + 0.5.';
+ if(!('p17' in score))score.p17=ok1&&ok2;done(17)};
+
+// ---------- page 18: your turn ----------
+$('#yChk').onclick=()=>{const v=parseFloat($('#y1').value);const ok=near(v,0.02);
+ $('#yfb').textContent=ok?'✓ 0.02 kg·m²: half of MR².':'Not yet. Start from I_z = MR² = 0.04, then share it between two equal diameters.';
+ if(!('p18' in score))score.p18=ok;if(ok||$('#yfb').dataset.tried)$('#ysol').classList.remove('hidden');$('#yfb').dataset.tried=1;done(18)};
+$('#y1').addEventListener('keydown',e=>{if(e.key==='Enter')$('#yChk').click()});
+
+// ---------- PYQs ----------
+const timers={};
+function setupPYQ(p,id,ans){let tries=0;const sol=()=>{$('#sol'+p).classList.remove('hidden');$('#lock'+p).classList.add('hidden');$('#show'+p).classList.add('hidden');clearInterval(timers[p]);timers[p]='stop';done(p)};
+ const rec=ok=>{if(!pyq[id]){pyq[id]={correct:ok,firstDone:today};S.set('pyq',pyq)}};
+ $('#chk'+p).onclick=()=>{const v=parseFloat($('#in'+p).value);if(isNaN(v)){$('#fb'+p).textContent='Type a number first.';return}const ok=near(v,ans);tries++;
+  if(!('p'+p in score))score['p'+p]=ok;rec(ok);
+  if(ok){$('#fb'+p).textContent='✓ Correct: x = '+ans;sol()}else{$('#fb'+p).textContent='Not quite. Try again, or see the solution.';$('#show'+p).classList.remove('hidden');done(p)}};
+ $('#show'+p).onclick=sol;$('#in'+p).addEventListener('keydown',e=>{if(e.key==='Enter')$('#chk'+p).click()})}
+setupPYQ(19,'jm-2019-01-10-s2',137);setupPYQ(20,'jm-2023-01-25-s2',5);
+const startTimer=p=>{if(timers[p]==='stop'||timers[p])return;const t0=Date.now();const f=()=>{const s=Math.floor((Date.now()-t0)/1000);$('#tm'+p).textContent=Math.floor(s/60)+':'+pad(s%60)};f();timers[p]=setInterval(f,1000)};
+
+// ---------- teacher's tricks: step-by-step tutorials ----------
+const TP='#6b4fe0',TO='#e0631f',TG='#2f7a56',TK='#1d1d1d';
+const ring=(cx,cy,r,c,w)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c||TP}" stroke-width="${w||6}"/>`;
+const disc=(cx,cy,r,c,o)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c||TP}" fill-opacity="${o||.35}" stroke="${c||TP}" stroke-width="2"/>`;
+const dotAx=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="${c||TO}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="3" fill="${c||TO}"/>`;
+const res=(s)=>`<rect x="150" y="318" width="300" height="46" rx="14" fill="#fff" stroke="${TK}" stroke-width="2"/>`+T(300,348,s,TK,20);
+const qsec=(cx,cy,R,k,c,o)=>{const a0=k*Math.PI/2,a1=a0+Math.PI/2;return `<path d="M${cx} ${cy} L${(cx+R*Math.cos(a0)).toFixed(1)} ${(cy-R*Math.sin(a0)).toFixed(1)} A${R} ${R} 0 0 0 ${(cx+R*Math.cos(a1)).toFixed(1)} ${(cy-R*Math.sin(a1)).toFixed(1)} Z" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2"/>`};
+const TUT=[
+ {id:'pat',name:'Parallel axis: slide the axis',ans:'ML²/3',num:()=>1/12+0.25,exp:1/3,
+  steps:[
+   ['A uniform rod, mass M, length L. Spin it about an axis through its centre. We already know this one.','I = ML²/12'],
+   ['Now slide the axis to one end. Watch how far it moved: half the rod, d = L/2.','d = L/2'],
+   ['The rule: new I = old I (through the centre) + M times d². It is as if the whole mass sat at the centre and swung round the new axis.','extra = Md²'],
+   ['Work out the extra part: M × (L/2)² = ML²/4.','Md² = ML²/4'],
+   ['Add the two: ML²/12 + ML²/4 = ML²/12 + 3ML²/12 = 4ML²/12.','I = ML²/3']],
+  fig:s=>{const x0=120,x1=480,cy=170,axx=s>=1?x1:300;let g=[[0,`<line x1="${x0}" y1="${cy}" x2="${x1}" y2="${cy}" stroke="${TK}" stroke-width="12" stroke-linecap="round"/><circle cx="300" cy="${cy}" r="5" fill="#fff"/>`+T(300,cy+34,'centre',null,13)+T(300,40,'M, L',TP,15)],
+   [0,s>=1?`<line x1="300" y1="70" x2="300" y2="270" stroke="#c9c4ef" stroke-width="2.5" stroke-dasharray="7 5"/>`:ax(300,70,300,270)]];
+   if(s>=1)g.push([1,ax(axx,70,axx,270)+arw(300,110,axx-4,110,TP)+T(390,100,'d = L/2',TP,15)]);
+   if(s>=2)g.push([2,`<circle cx="300" cy="${cy}" r="16" fill="${TP}"/>`+T(300,cy+5,'M','#fff',13)+`<path d="M300 ${cy-40} A180 180 0 0 1 ${x1-40} ${cy-150}" fill="none" stroke="${TG}" stroke-width="2.5" stroke-dasharray="5 5"/>`+T(250,cy-70,'whole mass at the centre',TG,13)]);
+   if(s>=3)g.push([3,res('Md² = M(L/2)² = ML²/4')]);
+   if(s>=4)g.push([4,res('I = ML²/12 + ML²/4 = ML²/3')]);
+   return g},
+  tryQ:{q:'Same trick: a disc (mass M, radius R) spins about an axis ⊥ to it through a point on its rim. Tap the right I.',opts:['½MR²','MR²','3/2 MR²','2MR²'],ok:2,why:'½MR² (centre) + MR² (d = R) = 3/2 MR².',fig:`${disc(300,150,90)}${dotAx(390,150)}${T(300,155,'M, R',TK,15)}${T(430,135,'axis',TO,13)}`}},
+ {id:'perp',name:'Perpendicular axis: disc',ans:'¼MR²',num:()=>0.5/2,exp:0.25,
+  steps:[
+   ['A flat disc, mass M, radius R. The axis z sticks straight out of the disc through its centre. We know I_z = ½MR².','I_z = ½MR²'],
+   ['Draw an axis x lying in the disc, along a diameter. We want I_x.','I_x = ?'],
+   ['Draw a second diameter y, at right angles to x. A disc looks the same from every diameter, so I_y = I_x.','I_y = I_x'],
+   ['Flat body: the two in-plane axes add up to the one sticking out. I_z = I_x + I_y = 2I_x.','½MR² = 2 I_x'],
+   ['Halve it.','I_x = ¼MR²']],
+  fig:s=>{const O=[300,175];const P=(a,b)=>[O[0]+a*170+b*-120,O[1]+a*40+b*40];const q=[[1,1],[1,-1],[-1,-1],[-1,1]];
+   let el='';for(let i=0;i<=40;i++){const t=i/40*2*Math.PI;const p=P(.75*Math.cos(t),.75*Math.sin(t));el+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}
+   const X=P(1.1,0),X2=P(-1.1,0),Y=P(0,1.25),Y2=P(0,-1.25);
+   let g=[[0,`<path d="${el}Z" fill="${TP}" fill-opacity=".25" stroke="${TP}" stroke-width="2.5"/>`+arw(O[0],O[1],O[0],30,TO)+T(O[0]+18,40,'z',TO,18)+T(470,60,'I_z = ½MR²',TO,15)]];
+   if(s>=1)g.push([1,`<line x1="${X2[0]}" y1="${X2[1]}" x2="${X[0]}" y2="${X[1]}" stroke="${TG}" stroke-width="3" stroke-dasharray="8 5"/>`+T(X[0]+14,X[1]+6,'x',TG,18)]);
+   if(s>=2)g.push([2,`<line x1="${Y2[0]}" y1="${Y2[1]}" x2="${Y[0]}" y2="${Y[1]}" stroke="${TG}" stroke-width="3" stroke-dasharray="8 5"/>`+T(Y[0]-14,Y[1]+6,'y',TG,18)+T(130,60,'I_y = I_x',TG,15)]);
+   if(s>=3)g.push([3,res('I_z = I_x + I_y  →  ½MR² = 2 I_x')]);
+   if(s>=4)g.push([4,res('I_x = ¼MR²')]);
+   return g},
+  tryQ:{q:'Same trick for a thin ring about a diameter. I about the centre axis is MR². Tap the right I.',opts:['¼MR²','½MR²','MR²','2MR²'],ok:1,why:'MR² = 2 I_d, so I_d = ½MR².',fig:`${ring(300,150,90)}${ax(190,150,410,150)}${T(300,270,'axis along a diameter',TO,14)}`}},
+ {id:'build',name:'Build a disc from rings',ans:'½MR²',num:()=>{let s=0,n=2000;for(let i=0;i<n;i++){const r=(i+.5)/n;s+=2*r*r*r/n}return s},exp:0.5,
+  steps:[
+   ['A disc, mass M, radius R. Hard to do in one go. So cut it into thin rings, like onion layers.','cut into rings'],
+   ['Pick one ring at radius r, thickness dr. Every bit of it is the same distance r from the axis, so its I is just (its mass) × r².','dI = dm · r²'],
+   ['How much mass is in that ring? Its share of the area: 2πr dr out of πR². So dm = 2M r dr / R².','dm = 2Mr dr / R²'],
+   ['Add up all the rings, from the centre (r = 0) to the rim (r = R): I = ∫ (2M/R²) r³ dr = (2M/R²) × R⁴/4.','I = (2M/R²)(R⁴/4)'],
+   ['Tidy up.','I = ½MR²']],
+  fig:s=>{const cx=300,cy=165,R=130;let g=[[0,disc(cx,cy,R)+dotAx(cx,cy)]];
+   if(s>=0){let r='';for(let k=1;k<=6;k++)r+=`<circle cx="${cx}" cy="${cy}" r="${R*k/6}" fill="none" stroke="#fff" stroke-width="2"/>`;g.push([0,r])}
+   if(s>=1)g.push([1,`<circle cx="${cx}" cy="${cy}" r="${R*.6}" fill="none" stroke="${TO}" stroke-width="10" stroke-opacity=".85"/>`+`<line x1="${cx}" y1="${cy}" x2="${cx+R*.6}" y2="${cy}" stroke="${TK}" stroke-width="2"/>`+T(cx+R*.3,cy-8,'r',TK,16)+T(cx+R*.6+30,cy-R*.6,'dr',TO,15)]);
+   if(s>=2)g.push([2,T(480,60,'ring area = 2πr dr',TG,14)+T(480,82,'disc area = πR²',TG,14)]);
+   if(s>=3)g.push([3,res('I = ∫₀ᴿ (2M/R²) r³ dr')]);
+   if(s>=4)g.push([4,res('I = ½MR²')]);
+   return g},
+  tryQ:{q:'Same trick for a rod (mass M, length L) about one end: cut it into strips dx, each of mass (M/L)dx at distance x. Add x²dm from 0 to L. Tap the result.',opts:['ML²/12','ML²/3','ML²/2','ML²'],ok:1,why:'(M/L) × L³/3 = ML²/3.',fig:`<line x1="160" y1="150" x2="460" y2="150" stroke="${TK}" stroke-width="12" stroke-linecap="round"/>${ax(160,70,160,230)}<rect x="330" y="140" width="10" height="20" fill="${TO}"/>${T(335,128,'dx',TO,13)}`}},
+ {id:'sq',name:'Square plate about a diagonal',ans:'Ma²/12',num:()=>(1/6)/2,exp:1/12,
+  steps:[
+   ['A square plate, mass M, side a. Axis z sticks out through the centre: I_z = M(a² + a²)/12 = Ma²/6.','I_z = Ma²/6'],
+   ['Draw the two lines through the centre parallel to the sides. Turning the square by 90° swaps them, so they have equal I. They add to I_z, so each is Ma²/12.','I_side = Ma²/12'],
+   ['Now draw the two diagonals. They also cross at the centre at right angles, in the plate.','two diagonals'],
+   ['Turn the square by 90°: one diagonal lands on the other. Same picture, so same I.','I_d1 = I_d2'],
+   ['Perpendicular axis theorem again: I_d1 + I_d2 = I_z = Ma²/6. Each diagonal gets half.','I_diag = Ma²/12']],
+  fig:s=>{const cx=300,cy=165,h=115;let g=[[0,`<rect x="${cx-h}" y="${cy-h}" width="${2*h}" height="${2*h}" fill="${TP}" fill-opacity=".25" stroke="${TP}" stroke-width="2.5"/>`+dotAx(cx,cy)+T(470,60,'I_z = Ma²/6',TO,15)+T(cx,cy+h+22,'a',TK,15)]];
+   if(s>=1)g.push([1,`<line x1="${cx-h-20}" y1="${cy}" x2="${cx+h+20}" y2="${cy}" stroke="#9b978d" stroke-width="2.5" stroke-dasharray="7 5"/><line x1="${cx}" y1="${cy-h-20}" x2="${cx}" y2="${cy+h+20}" stroke="#9b978d" stroke-width="2.5" stroke-dasharray="7 5"/>`+T(120,60,'each = Ma²/12','#5d5b57',14)]);
+   if(s>=2)g.push([2,`<line x1="${cx-h-15}" y1="${cy-h-15}" x2="${cx+h+15}" y2="${cy+h+15}" stroke="${TG}" stroke-width="3" stroke-dasharray="8 5"/><line x1="${cx+h+15}" y1="${cy-h-15}" x2="${cx-h-15}" y2="${cy+h+15}" stroke="${TG}" stroke-width="3" stroke-dasharray="8 5"/>`+T(cx+h+30,cy+h+30,'d1',TG,15)+T(cx+h+30,cy-h-20,'d2',TG,15)]);
+   if(s>=3)g.push([3,`<path d="M${cx+60} ${cy+150} A160 160 0 0 0 ${cx+150} ${cy+40}" fill="none" stroke="${TG}" stroke-width="2.5"/>`+T(cx+175,cy+120,'turn 90°',TG,13,'start')]);
+   if(s>=4)g.push([4,res('I_diag = ½ × Ma²/6 = Ma²/12')]);
+   return g.map(([k,x])=>[k,k>=4?x:x])},
+  tryQ:{q:'Any line in the plate through its centre, say at 30° to a side. Tap its I.',opts:['Ma²/24','Ma²/12','Ma²/6','Ma²/3'],ok:1,why:'Every in-plane line through the centre gives Ma²/12: the square has the same I about all of them.',fig:`<rect x="210" y="60" width="180" height="180" fill="${TP}" fill-opacity=".25" stroke="${TP}" stroke-width="2.5"/>${ax(300-110*Math.cos(Math.PI/6),150+110*Math.sin(Math.PI/6),300+110*Math.cos(Math.PI/6),150-110*Math.sin(Math.PI/6))}${T(420,110,'30°',TO,14)}`}},
+ {id:'quarter',name:'Quarter disc: copy it four times',ans:'½MR²',num:()=>0.5*4/4,exp:0.5,
+  steps:[
+   ['A quarter disc, mass M, radius R. The axis sticks out of the page through its corner (the centre of the full circle).','I = ?'],
+   ['Put a second identical quarter next to it.','2 pieces'],
+   ['Add two more. Four quarters make a full disc of mass 4M, same radius R, same axis.','full disc, 4M'],
+   ['Full disc: I = ½ (4M) R² = 2MR².','I_full = 2MR²'],
+   ['Each quarter sits exactly like the others around the axis, so each holds one quarter of the I: 2MR² / 4.','I = ½MR²']],
+  fig:s=>{const cx=300,cy=165,R=130;const cols=[TP,TG,TG,TG];let g=[[0,qsec(cx,cy,R,0,TP,.45)+T(cx+55,cy-45,'M',TK,16)]];
+   if(s>=1)g.push([1,qsec(cx,cy,R,1,TG,.3)]);if(s>=2)g.push([2,qsec(cx,cy,R,2,TG,.3)+qsec(cx,cy,R,3,TG,.3)+T(470,60,'mass 4M',TG,15)]);
+   g.push([0,dotAx(cx,cy)]);
+   if(s>=3)g.push([3,res('I_full = ½(4M)R² = 2MR²')]);
+   if(s>=4)g.push([4,res('one quarter: I = ½MR²')]);
+   return g},
+  tryQ:{q:'Same trick: a quarter of a thin ring, mass M, radius R, axis ⊥ through the centre of the circle. Tap its I.',opts:['¼MR²','½MR²','MR²','4MR²'],ok:2,why:'Four quarters make a ring of mass 4M: I = 4MR². One quarter: MR².',fig:`<path d="M300 150 m130 0 A130 130 0 0 0 300 20" fill="none" stroke="${TP}" stroke-width="7"/>${dotAx(300,150)}`}},
+ {id:'hole',name:'Disc with a hole: fill, then subtract',ans:'4MR²',num:()=>4.5-(0.5/9+4/9),exp:4,
+  steps:[
+   ['A disc of radius R had a smaller disc of radius R/3 cut out. The hole\'s centre is 2R/3 from O. Before cutting, the full disc had mass 9M. Find I about the axis through O.','I = ?'],
+   ['Trick: pretend the hole is filled. Full disc, 9M: I = ½ (9M) R² = 9/2 MR².','I_full = 9/2 MR²'],
+   ['Mass of the cut piece: its area is (1/3)² = 1/9 of the disc, so its mass is 9M/9 = M.','piece = M'],
+   ['The piece about its own centre: ½M(R/3)² = MR²/18. Slide its axis to O (d = 2R/3): add M(2R/3)² = 8MR²/18. Total 9MR²/18 = ½MR².','I_piece = ½MR²'],
+   ['Take the piece away: 9/2 MR² − ½MR².','I = 4MR²']],
+  fig:s=>{const cx=260,cy=165,R=135,r=R/3,hx=cx+2*R/3;let g=[[0,disc(cx,cy,R)+(s>=1?'':`<circle cx="${hx}" cy="${cy}" r="${r}" fill="#e8e2fb" stroke="${TP}" stroke-width="2"/>`)+dotAx(cx,cy)+T(cx-16,cy+26,'O',TK,15)]];
+   if(s>=1)g.push([1,`<circle cx="${hx}" cy="${cy}" r="${r}" fill="${TO}" fill-opacity=".35" stroke="${TO}" stroke-width="2" stroke-dasharray="5 4"/>`+T(500,60,'filled: 9M',TP,15)]);
+   if(s>=2)g.push([2,T(hx,cy+5,'M',TO,16)]);
+   if(s>=3)g.push([3,`<line x1="${cx}" y1="${cy+r+20}" x2="${hx}" y2="${cy+r+20}" stroke="${TK}" stroke-width="2"/>`+T((cx+hx)/2,cy+r+40,'2R/3',TK,14)]);
+   if(s>=4)g.push([4,res('I = 9/2 MR² − ½MR² = 4MR²')]);
+   return g},
+  tryQ:{q:'A ring of mass 2M and radius R; a quarter of it is cut away. Tap I of what is left, axis ⊥ through the centre.',opts:['½MR²','MR²','3/2 MR²','2MR²'],ok:2,why:'Full ring 2MR²; the cut quarter (mass M/2, all at R) has ½MR². 2 − ½ = 3/2 MR².',fig:`<path d="M300 20 A130 130 0 1 0 430 150" fill="none" stroke="${TP}" stroke-width="7"/><path d="M430 150 A130 130 0 0 0 300 20" fill="none" stroke="${TO}" stroke-width="3" stroke-dasharray="6 5"/>${dotAx(300,150)}`}},
+ {id:'k',name:'Radius of gyration',ans:'k ≈ 0.63R',num:()=>Math.sqrt(0.4),exp:0.6325,
+  steps:[
+   ['A solid sphere, mass M, radius R, spinning about a diameter. We know I = ⅖MR².','I = ⅖MR²'],
+   ['Question: if all the mass were squeezed into a thin ring around the axis, how wide must the ring be to give the same I? Call its radius k.','ring radius k'],
+   ['A ring has all its mass at k, so its I is Mk². Set it equal: Mk² = ⅖MR².','Mk² = ⅖MR²'],
+   ['M cancels: k² = ⅖R², so k = R√(2/5).','k = R√(2/5)'],
+   ['Work it out: √0.4 ≈ 0.632. The ring sits a bit inside the surface.','k ≈ 0.63R']],
+  fig:s=>{const cx=300,cy=165,R=130,k=R*Math.sqrt(0.4);let g=[[0,`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${TP}" fill-opacity="${s>=1?.12:.35}" stroke="${TP}" stroke-width="2"/>`+ax(cx,20,cx,310)]];
+   if(s>=1)g.push([1,`<ellipse cx="${cx}" cy="${cy}" rx="${k.toFixed(1)}" ry="${(k*.28).toFixed(1)}" fill="none" stroke="${TO}" stroke-width="7"/>`+T(cx+k+14,cy+5,'k',TO,18,'start')]);
+   if(s>=2)g.push([2,T(480,60,'all of M at distance k',TO,14)]);
+   if(s>=3)g.push([3,res('k² = ⅖R²')]);
+   if(s>=4)g.push([4,res('k = R√(2/5) ≈ 0.63R')]);
+   return g},
+  tryQ:{q:'A rod (mass M, length L) about one end has I = ML²/3. Tap its radius of gyration.',opts:['L/2','L/√3','L/√12','L/3'],ok:1,why:'Mk² = ML²/3, so k = L/√3 ≈ 0.58L.',fig:`<line x1="160" y1="150" x2="460" y2="150" stroke="${TK}" stroke-width="12" stroke-linecap="round"/>${ax(160,70,160,230)}`}}
+];
+let tI=0,tS=0,tTry=false,tTried=false;
+function tFig(){const t=TUT[tI];let inner;
+ if(tTry){const q=t.tryQ;inner=q.fig+q.opts.map((o,i)=>{const x=40+i*135;return `<g class="topt" data-o="${i}" tabindex="0" role="button" aria-label="${o}"><rect x="${x}" y="292" width="120" height="56" rx="14" fill="#fff" stroke="${TK}" stroke-width="2"/>${T(x+60,327,o,TK,17)}</g>`}).join('')}
+ else inner=t.fig(tS).map(([k,x])=>`<g class="${k===tS?'nw':''}">${x}</g>`).join('');
+ return svg(600,370,inner,'tutSvg')}
+function tRender(){const t=TUT[tI];$$('#tutPick .tp').forEach((b,i)=>b.classList.toggle('on',i===tI));
+ $('#tutFig').innerHTML=tFig();
+ if(tTry){$('#tutStep').textContent='Now you try';$('#tutTxt').textContent=t.tryQ.q;$('#tutVal').textContent='';}
+ else{$('#tutStep').textContent='Step '+(tS+1)+' of '+t.steps.length;$('#tutTxt').textContent=t.steps[tS][0];$('#tutVal').textContent=t.steps[tS][1]}
+ $('#tutFb').textContent='';$('#tutBack').disabled=!tTry&&tS===0;
+ const last=!tTry&&tS===t.steps.length-1;$('#tutNext').textContent=tTry?'Start again':last?'Now you try':'Next step';
+ $$('#tutSvg .topt').forEach(g=>{const f=()=>tAnswer(+g.dataset.o,g);g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+ const sv=$('#tutSvg');if(!tTry)sv.onclick=()=>tNext()}
+function tAnswer(o,g){const q=TUT[tI].tryQ,ok=o===q.ok;$$('#tutSvg .topt rect').forEach(r=>r.setAttribute('fill','#fff'));
+ g.querySelector('rect').setAttribute('fill',ok?'#4c8b6b':'#f3c9c0');if(ok)g.querySelector('text').setAttribute('fill','#f4f19a');
+ $('#tutFb').textContent=(ok?'Right. ':'Not that one. ')+q.why;if(!tTried){tTried=true;score.p21=ok}done(21);return ok}
+function tNext(){const t=TUT[tI];if(tTry){tS=0;tTry=false}else if(tS<t.steps.length-1)tS++;else tTry=true;tRender()}
+function tBack(){if(tTry){tTry=false;tS=TUT[tI].steps.length-1}else if(tS>0)tS--;tRender()}
+function tOpen(id){tI=Math.max(0,TUT.findIndex(t=>t.id===id));tS=0;tTry=false;tRender()}
+$('#tutPick').innerHTML=TUT.map((t,i)=>`<button class="tp" data-i="${i}">${t.name}</button>`).join('');
+$$('#tutPick .tp').forEach(b=>b.onclick=()=>{tI=+b.dataset.i;tS=0;tTry=false;tRender()});
+$('#tutNext').onclick=tNext;$('#tutBack').onclick=tBack;tRender();
+$$('[data-why]').forEach(b=>b.onclick=()=>{go(21);tOpen(b.dataset.why)});
+window.__tutGo=(i,st,tr)=>{tI=i;tS=st;tTry=!!tr;tRender()};
+window.__selfTest=()=>{const out=[];const keep=[tI,tS,tTry,tTried,score.p21];
+ TUT.forEach((t,i)=>{tI=i;tS=0;tTry=false;tRender();let n=0;while(n<20&&!(tS===t.steps.length-1)){tNext();n++}
+  const v=$('#tutVal').textContent,okV=v.endsWith(t.ans),okN=Math.abs(t.num()-t.exp)<1e-3;
+  tNext();const isTry=tTry&&$$('#tutSvg .topt').length===t.tryQ.opts.length;
+  tTried=true;const g=$$('#tutSvg .topt')[t.tryQ.ok];const okT=tAnswer(t.tryQ.ok,g)&&/^Right/.test($('#tutFb').textContent);
+  out.push({tut:t.id,lastStep:v,valueOk:okV,numberOk:okN,tryShown:isTry,tryOk:okT,pass:okV&&okN&&isTry&&okT})});
+ [tI,tS,tTry,tTried]=keep;if(keep[4]===undefined)delete score.p21;else score.p21=keep[4];answered.delete(21);tRender();updNav();
+ return {pass:out.every(o=>o.pass),results:out}};
+
+// ---------- notes ----------
+$('#printBtn').onclick=()=>window.print();
+
+// ---------- end ----------
+function fillEnd(){const vals=Object.values(score);$('#scoreOut').textContent=vals.length?vals.filter(Boolean).length+' / '+vals.length:'–';
+ const nd=Object.values(cards).filter(c=>c&&c.due).map(c=>c.due).sort();const dueT=nd.filter(d=>d<=today).length;
+ $('#endCards').innerHTML=nd.length?`<b>${dueT}</b> card${dueT===1?'':'s'} due today · next card review: <b>${fmtDate(nd.find(d=>d>today)||nd[0])}</b>`:'Rate the flashcards (page 13) to schedule reviews.';
+ const pr=Object.entries(pyq).filter(([,r])=>r&&r.correct);$('#endPyq').textContent=pr.length?'Next PYQ review: '+fmtDate(pr.map(([,r])=>addDays(r.firstDone,3)).sort()[0]):'Solve a PYQ correctly to schedule a review in 3 days.';
+ $('#endStreak').textContent=streak+' day'+(streak>1?'s':'')}
+
+// ---------- nav ----------
+$('#dots').innerHTML=Array.from({length:N},()=>'<i></i>').join('');
+function nextTitle(c){const pg=document.querySelector(`.page[data-p="${c+1}"]`);if(!pg)return '';const h=pg.querySelector('h1')||pg.querySelector('h2')||pg.querySelector('.mid')||pg.querySelector('.lab');const t=h?h.textContent.trim().replace(/\s+/g,' '):'';return t?'Next: '+(t.length>48?t.slice(0,46)+'…':t):''}
+function updNav(){const blocked=gated.has(cur)&&!answered.has(cur);$('#next').setAttribute('aria-disabled',blocked);$('#gatehint').textContent=blocked?'Answer the question on this page to go on':nextTitle(cur);
+ $('#next').disabled=cur===N;$('#back').disabled=cur===1}
+function go(p){p=Math.max(1,Math.min(N,p));cur=p;
+ $$('.page').forEach(s=>s.classList.toggle('on',+s.dataset.p===p));
+ $('#pno').textContent=p+' / '+N;$('#barI').style.width=((p-1)/(N-1)*100)+'%';
+ const ml=Math.ceil(15*(N-p)/(N-1));$('#minLeft').textContent=p===N?'Done':ml+' min left';
+ $$('#dots i').forEach((d,i)=>{d.className=i+1===p?'a':i+1<p?'d':''});
+ if(p===19||p===20)startTimer(p);if(p===N)fillEnd();if(p===7)drawBeads();
+ pop.classList.add('hidden');
+ S.set('page',p);if(location.hash!=='#p'+p)history.replaceState(null,'','#p'+p);updNav()}
+$('#next').onclick=()=>{if($('#next').getAttribute('aria-disabled')==='true'){const h=$('#gatehint');h.classList.remove('bump');void h.offsetWidth;h.classList.add('bump');return}go(cur+1)};
+$('#back').onclick=()=>go(cur-1);
+$('#startBtn').onclick=()=>go(2);
+document.addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT'||e.target.isContentEditable)return;if(e.target.closest&&e.target.closest('.bead'))return;if(e.key==='ArrowRight')$('#next').click();else if(e.key==='ArrowLeft'&&cur>1)go(cur-1)});
+const fromHash=()=>{const m=/^#p(\d+)$/.exec(location.hash);return m?+m[1]:null};
+window.addEventListener('hashchange',()=>{const h=fromHash();if(h&&h!==cur)go(h)});
+const hp=fromHash(),saved=S.get('page',1);
+if(!hp&&saved>1&&saved<=N){$('#resumeN').textContent=saved;$('#resumeBtn').classList.remove('hidden');$('#resumeBtn').onclick=()=>go(saved)}
+go(hp||1);
+}
+</script>
+</body>
+</html>
